@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator THR 2026 – Hitung THR Penuh & Proporsional (Permenaker 6/2016)</title>
+<meta name="description" content="Kalkulator THR Keagamaan gratis untuk menghitung THR penuh dan prorata karyawan sesuai Permenaker No. 6/2016, lengkap dengan simulasi potongan PPh 21 TER.">
+<meta name="keywords" content="kalkulator thr, hitung thr, thr proporsional, thr prorata, permenaker 6 2016, pajak thr ter">
+<link rel="canonical" href="https://fahrurrozim67-beep.github.io/kalkulator-hr/kalkulator-thr/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fahrurrozim67-beep.github.io/kalkulator-hr/kalkulator-thr/">
+<meta property="og:title" content="Kalkulator THR 2026 – Penuh, Prorata & Estimasi Pajak TER">
+<meta property="og:description" content="Hitung THR karyawan tetap/kontrak sesuai Permenaker 6/2016 dalam hitungan detik. Gratis, tanpa login.">
+<meta name="theme-color" content="#2563EB">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+<!-- ===== TEMPAT KODE GOOGLE ADSENSE (tempel di sini setelah disetujui) ===== -->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Kalkulator THR Keagamaan",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "id",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "IDR" },
+      "description": "Kalkulator THR karyawan penuh dan proporsional sesuai Permenaker No. 6 Tahun 2016 beserta simulasi PPh 21 TER."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Siapa saja yang berhak mendapat THR Keagamaan?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Berdasarkan Permenaker No. 6 Tahun 2016, pekerja PKWTT maupun PKWT yang telah mempunyai masa kerja minimal 1 bulan secara terus-menerus berhak mendapat THR." } },
+        { "@type": "Question", "name": "Bagaimana rumus THR proporsional untuk masa kerja di bawah 1 tahun?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Rumusnya adalah (masa kerja dalam bulan ÷ 12) × upah 1 bulan (gaji pokok + tunjangan tetap)." } },
+        { "@type": "Question", "name": "Apakah THR dipotong PPh 21?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Ya. THR merupakan objek PPh 21 dan pada bulan pencairan digabungkan dengan penghasilan bruto bulanan untuk dikenakan tarif efektif rata-rata (TER)." } }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;font-size:16px}
+a{color:var(--brand)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-mark{display:grid;place-items:center;flex:none}
+nav.top a{font-size:14px;text-decoration:none}
+.theme-btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:7px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+@media(max-width:540px){nav.top a[href="#cara-hitung"],nav.top a[href="#faq"]{display:none}}
+
+.hero{padding:34px 0 22px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:5px 12px}
+h1{margin:12px 0 10px}
+.lead{color:var(--muted);font-size:17px;max-width:65ch;margin:0}
+
+.grid{display:grid;grid-template-columns:1fr;gap:20px;padding-bottom:44px}
+@media(min-width:920px){.grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}.sticky{position:sticky;top:84px}}
+.card{padding:22px}
+.card + .card{margin-top:18px}
+.step{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-size:17px}
+.step span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;flex:none}
+label.lbl{display:block;font-size:13.5px;font-weight:600;margin:0 0 6px}
+.hint{font-size:12.5px;color:var(--muted);margin-top:5px}
+.field{margin-bottom:16px}
+.field:last-child{margin-bottom:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:540px){.row2{grid-template-columns:1fr}}
+.money{position:relative}
+.money::before{content:"Rp";position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:600;font-size:14px}
+input[type=text],input[type=number],input[type=date],select{width:100%;font:inherit;font-size:15.5px;border:1.5px solid var(--line-hi);padding:10px 13px;outline:none}
+.money input{padding-left:40px;font-weight:600}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+.seg button{font:inherit;font-size:13.5px;font-weight:600;border:0;background:transparent;color:var(--muted);padding:9px 8px;border-radius:9px;cursor:pointer}
+.chk{display:flex;align-items:flex-start;gap:10px;font-size:14px;cursor:pointer}
+.chk input{width:18px;height:18px;margin-top:3px;accent-color:var(--brand);flex:none}
+
+.result{padding:24px}
+.result .k{font-size:13px;font-weight:600}
+.total{font-size:clamp(30px,5vw,40px);line-height:1.1;margin:6px 0 14px}
+.status-pill{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:14px;background:rgba(52,211,153,.18);color:#6EE7B7}
+.status-pill.warn{background:rgba(251,113,133,.18);color:#FDA4AF}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.stat{border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-size:15.5px;margin-top:2px}
+.bd{padding-top:12px;margin-bottom:14px}
+.ln{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:6px 0}
+.ln.sum{font-weight:700;font-size:14.5px;padding-top:10px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{font:inherit;font-weight:700;font-size:14.5px;padding:11px 16px;cursor:pointer;border:1.5px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+
+article{padding:8px 0 48px}
+.prose{max-width:780px}
+article h2{font-size:clamp(22px,3.2vw,28px);letter-spacing:-.02em;margin:34px 0 10px}
+article h3{font-size:18px;margin:22px 0 8px}
+.formula{border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:12px;padding:14px 16px;margin:14px 0}
+.table-wrap{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+.note{border-radius:12px;padding:14px 16px;font-size:14.5px;margin:16px 0}
+details{border:1px solid var(--line);padding:14px 16px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+details p{margin:10px 0 0;color:var(--muted)}
+.related-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:24px}
+.related{display:flex;gap:12px;align-items:center;border:1px solid var(--line);padding:14px 16px;text-decoration:none;color:var(--ink)}
+.related b{display:block}
+.related small{color:var(--muted)}
+footer{padding:26px 0 38px;color:var(--muted);font-size:13.5px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);padding:10px 16px;border-radius:10px;font-size:14px;font-weight:700;opacity:0;transition:.2s;pointer-events:none;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media print{header.top,article,footer,.actions,.theme-btn,nav{display:none!important}.grid{grid-template-columns:1fr 1fr}}
+</style>
+<link rel="stylesheet" href="../assets/theme.css">
+<script data-goatcounter="https://kalkulator-hr.goatcounter.com/count" async src="../assets/count.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Kalkulator HR, beranda"><span class="logo-mark">Rp</span>Kalkulator HR</a>
+    <nav class="top">
+      <a href="../">Semua Tools</a>
+      <a href="#cara-hitung">Cara Hitung</a>
+      <a href="#faq">FAQ</a>
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="Ganti tema">Mode Gelap</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="badge">✓ Permenaker No. 6/2016 · Simulasi PPh 21 TER</span>
+    <h1>Kalkulator THR Keagamaan</h1>
+    <p class="lead">Hitung THR penuh untuk masa kerja 1 tahun ke atas maupun THR proporsional untuk karyawan baru, lengkap dengan simulasi potongan pajak TER bulan pencairan.</p>
+  </section>
+
+  <div class="grid">
+    <div>
+      <section class="card">
+        <h2 class="step"><span>1</span>Upah dasar THR</h2>
+        <div class="row2">
+          <div class="field">
+            <label class="lbl" for="pokok">Gaji pokok per bulan</label>
+            <div class="money"><input type="text" inputmode="numeric" id="pokok" value="6.000.000" autocomplete="off"></div>
+          </div>
+          <div class="field">
+            <label class="lbl" for="tetap">Tunjangan tetap</label>
+            <div class="money"><input type="text" inputmode="numeric" id="tetap" value="500.000" autocomplete="off"></div>
+          </div>
+        </div>
+        <div class="hint">Dasar THR adalah gaji pokok + tunjangan tetap. Tunjangan tidak tetap (uang makan/transport harian) tidak dihitung.</div>
+      </section>
+
+      <section class="card">
+        <h2 class="step"><span>2</span>Masa kerja karyawan</h2>
+        <div class="field">
+          <div class="seg" id="segMode">
+            <button type="button" data-v="manual" aria-pressed="true">Isi Tahun & Bulan</button>
+            <button type="button" data-v="tanggal" aria-pressed="false">Hitung dari Tanggal</button>
+          </div>
+        </div>
+
+        <div id="boxManual" class="row2">
+          <div class="field">
+            <label class="lbl" for="tahun">Tahun bekerja</label>
+            <input type="number" id="tahun" min="0" max="50" value="0">
+          </div>
+          <div class="field">
+            <label class="lbl" for="bulan">Tambahan bulan</label>
+            <input type="number" id="bulan" min="0" max="11" value="8">
+          </div>
+        </div>
+
+        <div id="boxTanggal" class="row2" hidden>
+          <div class="field">
+            <label class="lbl" for="tglMasuk">Tanggal mulai kerja</label>
+            <input type="date" id="tglMasuk">
+          </div>
+          <div class="field">
+            <label class="lbl" for="tglRaya">Tanggal Hari Raya</label>
+            <input type="date" id="tglRaya">
+          </div>
+        </div>
+        <div class="hint" id="masaInfo"></div>
+      </section>
+
+      <section class="card">
+        <h2 class="step"><span>3</span>Simulasi potongan PPh 21 TER <span style="font-weight:500;color:var(--muted);font-size:13px">(opsional)</span></h2>
+        <label class="chk" style="margin-bottom:12px">
+          <input type="checkbox" id="cekPajak" checked>
+          <span>Hitung estimasi PPh 21 TER bulan pencairan THR<small style="display:block;color:var(--muted)">Menggabungkan gaji + THR ke tarif TER PP 58/2023.</small></span>
+        </label>
+        <div id="boxPajak" class="row2">
+          <div class="field">
+            <label class="lbl" for="ptkp">Status PTKP</label>
+            <select id="ptkp">
+              <option value="TK/0">TK/0 (TER A)</option>
+              <option value="TK/1">TK/1 (TER A)</option>
+              <option value="K/0">K/0 (TER A)</option>
+              <option value="TK/2">TK/2 (TER B)</option>
+              <option value="TK/3">TK/3 (TER B)</option>
+              <option value="K/1">K/1 (TER B)</option>
+              <option value="K/2">K/2 (TER B)</option>
+              <option value="K/3">K/3 (TER C)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="lbl" for="tambahanLain">Tunjangan tidak tetap/lembur <span style="font-weight:500;color:var(--muted)">(opsional)</span></label>
+            <div class="money"><input type="text" inputmode="numeric" id="tambahanLain" placeholder="0" autocomplete="off"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="sticky">
+      <section class="card result" aria-live="polite">
+        <div class="k">Hak THR kotor (bruto)</div>
+        <div class="total" id="vThr">Rp0</div>
+        <div class="status-pill" id="vStatus">Berhak THR Proporsional</div>
+        <div class="stats">
+          <div class="stat"><span class="k">Masa kerja terhitung</span><b id="vMasa">0 bulan</b></div>
+          <div class="stat"><span class="k">Upah dasar THR</span><b id="vUpah">Rp0</b></div>
+        </div>
+        <div class="bd" id="rincian"></div>
+        <div class="actions">
+          <button type="button" class="btn btn-line" id="btnPrint">Cetak</button>
+          <button type="button" class="btn btn-primary" id="btnCopy">Salin hasil</button>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <article class="prose">
+    <h2 id="cara-hitung">Rumus THR sesuai Permenaker No. 6/2016</h2>
+    <p>Pengusaha wajib membayarkan THR Keagamaan paling lambat 7 hari sebelum hari raya keagamaan kepada pekerja tetap (PKWTT) maupun kontrak (PKWT) dengan masa kerja minimal 1 bulan terus-menerus.</p>
+    <div class="formula">Masa kerja ≥ 12 bulan → THR = 1 × (Gaji Pokok + Tunjangan Tetap)<br>Masa kerja 1 s.d. &lt; 12 bulan → THR = (Masa Kerja Bulan ÷ 12) × (Gaji Pokok + Tunjangan Tetap)</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Masa kerja</th><th>Hak THR</th><th>Catatan</th></tr></thead>
+        <tbody>
+          <tr><td>&lt; 1 bulan</td><td>Tidak wajib</td><td>Kecuali diatur lain dalam PP/PKB</td></tr>
+          <tr><td>1 – 11 bulan</td><td>Proporsional (Prorata)</td><td>Dihitung berdasarkan bulan kerja berjalan</td></tr>
+          <tr><td>≥ 12 bulan</td><td>100% Upah Sebulan</td><td>Gaji pokok + tunjangan tetap</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><strong>Tips Pajak TER:</strong> Pada bulan pencairan THR, PPh 21 dihitung dari total bruto (gaji + THR + premi BPJS perusahaan) dikali tarif TER. Selisih pajak yang lebih besar di bulan tersebut akan diperhitungkan kembali pada pemotongan akhir Desember.</div>
+
+    <h2 id="faq">Pertanyaan umum soal THR</h2>
+    <details><summary>Apakah karyawan kontrak (PKWT) atau probation dapat THR?</summary><p>Ya. Selama sudah bekerja minimal 1 bulan terus-menerus saat hari raya tiba, karyawan kontrak maupun masa percobaan tetap berhak menerima THR proporsional.</p></details>
+    <details><summary>Bagaimana jika karyawan resign sebelum hari raya?</summary><p>Karyawan PKWTT yang mengalami PHK terhitung 30 hari sebelum hari raya keagamaan tetap berhak atas THR. Untuk PKWT yang masa kontraknya berakhir sebelum hari raya, tidak wajib diberikan THR kecuali disepakati lain.</p></details>
+    <details><summary>Apakah uang makan atau transport masuk hitungan THR?</summary><p>Tidak jika sifatnya tunjangan tidak tetap (dibayar berdasarkan kehadiran). Hanya gaji pokok dan tunjangan tetap yang masuk komponen dasar THR.</p></details>
+
+    <div class="related-wrap">
+      <a class="related" href="../kalkulator-pph21/"><span><b>Kalkulator PPh 21</b><small>Simulasi lengkap TER & Desember →</small></span></a>
+      <a class="related" href="../kalkulator-bonus/"><span><b>Kalkulator Bonus</b><small>Hitung bonus KPI, % gaji & profit sharing →</small></span></a>
+      <a class="related" href="../payslip-generator/"><span><b>Pembuat Slip Gaji</b><small>Cetak slip gaji + THR siap PDF →</small></span></a>
+    </div>
+  </article>
+</main>
+
+<footer><div class="wrap">© <span id="yr"></span> Kalkulator HR · Referensi: Permenaker No. 6 Tahun 2016 & PP 58/2023. Hasil simulasi berjalan lokal di browser.</div></footer>
+<div class="toast" id="toast">Hasil disalin</div>
+
+<script>
+const TER={
+  A:[[5400000,0],[5650000,.0025],[5950000,.005],[6300000,.0075],[6750000,.01],[7500000,.0125],[8550000,.015],[9650000,.0175],[10050000,.02],[10350000,.0225],[10700000,.025],[11050000,.03],[11600000,.035],[12500000,.04],[13750000,.05],[15100000,.06],[16950000,.07],[19750000,.08],[24150000,.09],[26450000,.10],[28000000,.11],[30050000,.12],[32400000,.13],[35400000,.14],[39100000,.15],[43850000,.16],[47800000,.17],[51400000,.18],[56300000,.19],[62200000,.20],[68600000,.21],[77500000,.22],[89000000,.23],[103000000,.24],[125000000,.25],[157000000,.26],[206000000,.27],[337000000,.28],[454000000,.29],[550000000,.30],[695000000,.31],[910000000,.32],[1400000000,.33],[Infinity,.34]],
+  B:[[6200000,0],[6500000,.0025],[6850000,.005],[7300000,.0075],[9200000,.01],[10750000,.015],[11250000,.02],[11600000,.025],[12600000,.03],[13600000,.04],[14950000,.05],[16400000,.06],[18450000,.07],[21850000,.08],[26000000,.09],[27700000,.10],[29350000,.11],[31450000,.12],[33950000,.13],[37100000,.14],[41100000,.15],[45800000,.16],[49500000,.17],[53800000,.18],[58500000,.19],[64000000,.20],[71000000,.21],[80000000,.22],[93000000,.23],[109000000,.24],[129000000,.25],[163000000,.26],[211000000,.27],[374000000,.28],[459000000,.29],[555000000,.30],[704000000,.31],[957000000,.32],[1405000000,.33],[Infinity,.34]],
+  C:[[6600000,0],[6950000,.0025],[7350000,.005],[7800000,.0075],[8850000,.01],[9800000,.0125],[10950000,.015],[11200000,.0175],[12050000,.02],[12950000,.03],[14150000,.04],[15550000,.05],[17050000,.06],[19500000,.07],[22700000,.08],[26600000,.09],[28100000,.10],[30100000,.11],[32600000,.12],[35400000,.13],[38900000,.14],[43000000,.15],[47400000,.16],[51200000,.17],[55800000,.18],[60400000,.19],[66700000,.20],[74500000,.21],[83200000,.22],[95600000,.23],[110000000,.24],[134000000,.25],[169000000,.26],[221000000,.27],[390000000,.28],[463000000,.29],[561000000,.30],[709000000,.31],[965000000,.32],[1419000000,.33],[Infinity,.34]]
+};
+const KAT={'TK/0':'A','TK/1':'A','K/0':'A','TK/2':'B','TK/3':'B','K/1':'B','K/2':'B','K/3':'C'};
+const tarifTER=(k,b)=>{for(const[a,t]of TER[k])if(b<=a)return t;return .34;};
+const $=s=>document.querySelector(s);
+const rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
+const pct=x=>(x*100).toLocaleString('id-ID',{maximumFractionDigits:2})+'%';
+const parseRp=s=>Number(String(s).replace(/\D/g,''))||0;
+
+let mode='manual';
+const now=new Date();
+const y=now.getFullYear();
+$('#tglMasuk').value=`${y-1}-07-15`;
+$('#tglRaya').value=`${y}-03-20`;
+
+$('#segMode').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  mode=b.dataset.v;
+  $('#segMode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('#boxManual').hidden=mode!=='manual';
+  $('#boxTanggal').hidden=mode!=='tanggal';
+  calc();
+});
+
+document.querySelectorAll('.money input').forEach(inp=>{
+  inp.addEventListener('input',()=>{const v=parseRp(inp.value);inp.value=v?v.toLocaleString('id-ID'):'';calc();});
+});
+['#tahun','#bulan','#tglMasuk','#tglRaya','#ptkp'].forEach(sel=>$(sel).addEventListener('input',calc));
+$('#cekPajak').addEventListener('change',()=>{
+  $('#boxPajak').hidden=!$('#cekPajak').checked;
+  calc();
+});
+
+function diffMonths(d1,d2){
+  if(!d1||!d2||d2<d1)return {months:0,days:0,valid:false};
+  let m=(d2.getFullYear()-d1.getFullYear())*12+(d2.getMonth()-d1.getMonth());
+  let anchor=new Date(d1.getFullYear(),d1.getMonth()+m,d1.getDate());
+  if(anchor>d2){m--;anchor=new Date(d1.getFullYear(),d1.getMonth()+m,d1.getDate());}
+  const days=Math.floor((d2-anchor)/86400000);
+  return {months:Math.max(0,m),days,valid:true};
+}
+
+let lastSummary='';
+function calc(){
+  const pokok=parseRp($('#pokok').value), tetap=parseRp($('#tetap').value);
+  const upah=pokok+tetap;
+  let totalBulan=0, ketMasa='';
+  if(mode==='manual'){
+    const th=Math.max(0,parseInt($('#tahun').value,10)||0);
+    const bl=Math.max(0,parseInt($('#bulan').value,10)||0);
+    totalBulan=th*12+bl;
+    ketMasa=`${th} tahun ${bl} bulan`;
+    $('#masaInfo').textContent=`Total masa kerja: ${totalBulan} bulan.`;
+  }else{
+    const d1=$('#tglMasuk').value?new Date($('#tglMasuk').value+'T00:00:00'):null;
+    const d2=$('#tglRaya').value?new Date($('#tglRaya').value+'T00:00:00'):null;
+    const df=diffMonths(d1,d2);
+    totalBulan=df.months;
+    ketMasa=df.valid?`${df.months} bulan ${df.days} hari`:'Tanggal tidak valid';
+    $('#masaInfo').textContent=df.valid?`Selisih tepat: ${Math.floor(df.months/12)} tahun ${df.months%12} bulan ${df.days} hari (dihitung ${df.months} bulan penuh).`:'Pastikan tanggal Hari Raya sesudah tanggal mulai kerja.';
+  }
+
+  let thr=0, statusTxt='', isWarn=false, rumusTxt='';
+  if(totalBulan>=12){
+    thr=upah;
+    statusTxt='Berhak THR Penuh (100%)';
+    rumusTxt=`1 × ${rp(upah)}`;
+  }else if(totalBulan>=1){
+    thr=(totalBulan/12)*upah;
+    statusTxt=`Berhak THR Proporsional (${totalBulan}/12)`;
+    rumusTxt=`(${totalBulan} ÷ 12) × ${rp(upah)}`;
+  }else{
+    thr=0;
+    statusTxt='Belum 1 bulan (tidak wajib THR)';
+    isWarn=true;
+    rumusTxt='Masa kerja < 1 bulan';
+  }
+
+  $('#vThr').textContent=rp(thr);
+  $('#vStatus').textContent=statusTxt;
+  $('#vStatus').className='status-pill'+(isWarn?' warn':'');
+  $('#vMasa').textContent=ketMasa;
+  $('#vUpah').textContent=rp(upah);
+
+  let html=`<div class="ln"><span>Rumus</span><span>${rumusTxt}</span></div>`;
+  const lines=[
+    'SIMULASI THR KEAGAMAAN (PERMENAKER 6/2016)',
+    `Upah dasar (Pokok + Tetap): ${rp(upah)}`,
+    `Masa kerja: ${ketMasa}`,
+    `Status: ${statusTxt}`,
+    `THR Bruto: ${rp(thr)}`
+  ];
+
+  if($('#cekPajak').checked && upah>0){
+    const lain=parseRp($('#tambahanLain').value);
+    const ptkp=$('#ptkp').value, kat=KAT[ptkp];
+    const premiPerusahaan=Math.min(upah,12e6)*0.04 + upah*0.0024 + upah*0.003;
+    const brutoBiasa=upah+lain+premiPerusahaan;
+    const brutoThr=brutoBiasa+thr;
+    const tBiasa=tarifTER(kat,brutoBiasa), pBiasa=Math.floor(brutoBiasa*tBiasa);
+    const tThr=tarifTER(kat,brutoThr), pThr=Math.floor(brutoThr*tThr);
+    const selisihPajak=Math.max(0,pThr-pBiasa);
+    const thrBersih=Math.max(0,thr-selisihPajak);
+    html+=`<div class="ln"><span>Bruto bulan THR (gaji+THR+premi)</span><span>${rp(brutoThr)}</span></div>`;
+    html+=`<div class="ln minus"><span>PPh 21 bulan THR (${kat} ${pct(tThr)})</span><span>−${rp(pThr)}</span></div>`;
+    html+=`<div class="ln"><span>Tambahan pajak akibat THR</span><span>${rp(selisihPajak)}</span></div>`;
+    html+=`<div class="ln sum"><span>Estimasi THR bersih diterima</span><span>${rp(thrBersih)}</span></div>`;
+    lines.push(`PPh 21 bulan THR (TER ${kat} ${pct(tThr)}): ${rp(pThr)} (naik ${rp(selisihPajak)})`);
+    lines.push(`Estimasi THR bersih setelah selisih pajak: ${rp(thrBersih)}`);
+  }
+  $('#rincian').innerHTML=html;
+  lastSummary=lines.join('\n');
+}
+
+$('#btnCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(lastSummary);toast('Hasil disalin')}catch{toast('Gagal menyalin')}});
+$('#btnPrint').addEventListener('click',()=>window.print());
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800)}
+
+const savedTheme=localStorage.getItem('khr_theme');
+if(savedTheme==='dark'){document.documentElement.setAttribute('data-theme','dark');$('#themeToggle').textContent='Mode Terang';}
+$('#themeToggle').addEventListener('click',()=>{
+  const isDark=document.documentElement.getAttribute('data-theme')==='dark';
+  if(isDark){document.documentElement.removeAttribute('data-theme');localStorage.setItem('khr_theme','light');$('#themeToggle').textContent='Mode Gelap';}
+  else{document.documentElement.setAttribute('data-theme','dark');localStorage.setItem('khr_theme','dark');$('#themeToggle').textContent='Mode Terang';}
+});
+
+$('#yr').textContent=new Date().getFullYear();
+calc();
+</script>
+</body>
+</html>

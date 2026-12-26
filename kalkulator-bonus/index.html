@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator Bonus Karyawan 2026 – % Gaji, KPI, Profit Sharing & Prorata</title>
+<meta name="description" content="Kalkulator bonus karyawan gratis untuk menghitung bonus berdasarkan persentase gaji, skor KPI, profit sharing perusahaan, dan prorata masa kerja, plus simulasi PPh 21 TER.">
+<meta name="keywords" content="kalkulator bonus karyawan, hitung bonus kpi, profit sharing karyawan, bonus tahunan prorata, pajak bonus pph 21">
+<link rel="canonical" href="https://fahrurrozim67-beep.github.io/kalkulator-hr/kalkulator-bonus/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fahrurrozim67-beep.github.io/kalkulator-hr/kalkulator-bonus/">
+<meta property="og:title" content="Kalkulator Bonus Karyawan – % Gaji, KPI & Profit Sharing">
+<meta property="og:description" content="Hitung bonus tahunan atau insentif karyawan dengan berbagai metode dalam satu layar. Gratis, tanpa server.">
+<meta name="theme-color" content="#2563EB">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+<!-- ===== TEMPAT KODE GOOGLE ADSENSE (tempel di sini setelah disetujui) ===== -->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Kalkulator Bonus Karyawan",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "id",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "IDR" },
+      "description": "Kalkulator bonus karyawan berbasis persentase gaji, pencapaian KPI, profit sharing, dan prorata masa kerja."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Apakah bonus karyawan wajib diberikan seperti THR?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Berbeda dengan THR yang wajib menurut undang-undang, bonus bersifat insentif kebijakan perusahaan atau mengacu pada perjanjian kerja/PKB." } },
+        { "@type": "Question", "name": "Apakah bonus dikenakan potongan PPh 21?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Ya. Bonus termasuk penghasilan tidak teratur yang digabungkan ke penghasilan bruto pada bulan pencairan untuk dihitung tarif TER PPh 21." } }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;font-size:16px}
+a{color:var(--brand)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-mark{display:grid;place-items:center;flex:none}
+nav.top a{font-size:14px;text-decoration:none}
+.theme-btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:7px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+@media(max-width:540px){nav.top a[href="#cara-hitung"],nav.top a[href="#faq"]{display:none}}
+
+.hero{padding:34px 0 22px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:5px 12px}
+h1{margin:12px 0 10px}
+.lead{color:var(--muted);font-size:17px;max-width:65ch;margin:0}
+
+.grid{display:grid;grid-template-columns:1fr;gap:20px;padding-bottom:44px}
+@media(min-width:920px){.grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}.sticky{position:sticky;top:84px}}
+.card{padding:22px}
+.card + .card{margin-top:18px}
+.step{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-size:17px}
+.step span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;flex:none}
+label.lbl{display:block;font-size:13.5px;font-weight:600;margin:0 0 6px}
+.hint{font-size:12.5px;color:var(--muted);margin-top:5px}
+.field{margin-bottom:16px}
+.field:last-child{margin-bottom:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:540px){.row2{grid-template-columns:1fr}}
+.money{position:relative}
+.money::before{content:"Rp";position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:600;font-size:14px}
+input[type=text],input[type=number],select{width:100%;font:inherit;font-size:15.5px;border:1.5px solid var(--line-hi);padding:10px 13px;outline:none}
+.money input{padding-left:40px;font-weight:600}
+.tabs4{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:4px}
+@media(min-width:580px){.tabs4{grid-template-columns:repeat(4,1fr)}}
+.tabs4 button{font:inherit;font-size:13px;font-weight:700;border:0;background:transparent;color:var(--muted);padding:9px 6px;border-radius:9px;cursor:pointer}
+.tabs4 button[aria-pressed=true]{background:var(--brand);color:#fff}
+.chk{display:flex;align-items:flex-start;gap:10px;font-size:14px;cursor:pointer}
+.chk input{width:18px;height:18px;margin-top:3px;accent-color:var(--brand);flex:none}
+
+.result{padding:24px}
+.result .k{font-size:13px;font-weight:600}
+.total{font-size:clamp(30px,5vw,40px);line-height:1.1;margin:6px 0 14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.stat{border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-size:15.5px;margin-top:2px}
+.bd{padding-top:12px;margin-bottom:14px}
+.ln{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:6px 0}
+.ln.sum{font-weight:700;font-size:14.5px;padding-top:10px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{font:inherit;font-weight:700;font-size:14.5px;padding:11px 16px;cursor:pointer;border:1.5px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+
+article{padding:8px 0 48px}
+.prose{max-width:780px}
+article h2{font-size:clamp(22px,3.2vw,28px);letter-spacing:-.02em;margin:34px 0 10px}
+.formula{border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:12px;padding:14px 16px;margin:14px 0}
+details{border:1px solid var(--line);padding:14px 16px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+details p{margin:10px 0 0;color:var(--muted)}
+.related-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:24px}
+.related{display:flex;gap:12px;align-items:center;border:1px solid var(--line);padding:14px 16px;text-decoration:none;color:var(--ink)}
+.related b{display:block}
+.related small{color:var(--muted)}
+footer{padding:26px 0 38px;color:var(--muted);font-size:13.5px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);padding:10px 16px;border-radius:10px;font-size:14px;font-weight:700;opacity:0;transition:.2s;pointer-events:none;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media print{header.top,article,footer,.actions,.theme-btn,nav{display:none!important}.grid{grid-template-columns:1fr 1fr}}
+</style>
+<link rel="stylesheet" href="../assets/theme.css">
+<script data-goatcounter="https://kalkulator-hr.goatcounter.com/count" async src="../assets/count.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Kalkulator HR, beranda"><span class="logo-mark">Rp</span>Kalkulator HR</a>
+    <nav class="top">
+      <a href="../">Semua Tools</a>
+      <a href="#cara-hitung">Metode</a>
+      <a href="#faq">FAQ</a>
+      <button type="button" class="theme-btn" id="themeToggle">Mode Gelap</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="badge">✓ 4 Metode Umum HR · Simulasi Pajak TER</span>
+    <h1>Kalkulator Bonus Karyawan</h1>
+    <p class="lead">Hitung bonus tahunan atau insentif berdasarkan persentase gaji, pencapaian KPI, pembagian profit perusahaan, atau prorata masa kerja karyawan baru.</p>
+  </section>
+
+  <div class="grid">
+    <div>
+      <section class="card">
+        <h2 class="step"><span>1</span>Pilih metode perhitungan</h2>
+        <div class="tabs4" id="tabs">
+          <button type="button" data-m="persen" aria-pressed="true">% dari Gaji</button>
+          <button type="button" data-m="kpi" aria-pressed="false">Skor KPI</button>
+          <button type="button" data-m="profit" aria-pressed="false">Profit Sharing</button>
+          <button type="button" data-m="prorata" aria-pressed="false">Prorata Kerja</button>
+        </div>
+      </section>
+
+      <section class="card" id="panelPersen">
+        <h2 class="step"><span>2</span>Persentase dari gaji</h2>
+        <div class="row2">
+          <div class="field">
+            <label class="lbl" for="gajiPersen">Gaji dasar (pokok + tetap)</label>
+            <div class="money"><input type="text" inputmode="numeric" id="gajiPersen" value="6.000.000"></div>
+          </div>
+          <div class="field">
+            <label class="lbl" for="nilaiPersen">Persentase bonus (%)</label>
+            <input type="number" id="nilaiPersen" min="0" max="1000" step="5" value="150">
+            <div class="hint">Contoh: 100% = 1× gaji, 150% = 1,5× gaji.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="panelKpi" hidden>
+        <h2 class="step"><span>2</span>Bonus berbasis skor KPI</h2>
+        <div class="row2">
+          <div class="field">
+            <label class="lbl" for="targetKpi">Target bonus penuh (100%)</label>
+            <div class="money"><input type="text" inputmode="numeric" id="targetKpi" value="10.000.000"></div>
+          </div>
+          <div class="field">
+            <label class="lbl" for="skorKpi">Pencapaian skor KPI (%)</label>
+            <input type="number" id="skorKpi" min="0" max="200" step="1" value="110">
+          </div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="minKpi">Ambang batas minimum cair (%)</label>
+          <input type="number" id="minKpi" min="0" max="100" value="70">
+          <div class="hint">Jika skor di bawah ambang minimum, bonus dianggap tidak cair (Rp0).</div>
+        </div>
+      </section>
+
+      <section class="card" id="panelProfit" hidden>
+        <h2 class="step"><span>2</span>Alokasi profit sharing</h2>
+        <div class="row2">
+          <div class="field">
+            <label class="lbl" for="labaBersih">Laba bersih perusahaan</label>
+            <div class="money"><input type="text" inputmode="numeric" id="labaBersih" value="500.000.000"></div>
+          </div>
+          <div class="field">
+            <label class="lbl" for="persenPool">Alokasi bonus dari laba (%)</label>
+            <input type="number" id="persenPool" min="0" max="100" step="0.5" value="10">
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label class="lbl" for="jmlOrang">Jumlah karyawan penerima</label>
+            <input type="number" id="jmlOrang" min="1" value="12">
+          </div>
+          <div class="field">
+            <label class="lbl" for="bobotInd">Pengali bobot individu (opsional)</label>
+            <input type="number" id="bobotInd" min="0" step="0.1" value="1">
+            <div class="hint">Biarkan 1 untuk pembagian rata.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="panelProrata" hidden>
+        <h2 class="step"><span>2</span>Prorata masa kerja</h2>
+        <div class="row2">
+          <div class="field">
+            <label class="lbl" for="bonusPenuh">Nominal bonus tahunan penuh</label>
+            <div class="money"><input type="text" inputmode="numeric" id="bonusPenuh" value="12.000.000"></div>
+          </div>
+          <div class="field">
+            <label class="lbl" for="bulanAktif">Jumlah bulan kerja di tahun buku</label>
+            <input type="number" id="bulanAktif" min="0" max="12" value="7">
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="step"><span>3</span>Simulasi potongan PPh 21 TER <span style="font-weight:500;color:var(--muted);font-size:13px">(opsional)</span></h2>
+        <label class="chk" style="margin-bottom:12px">
+          <input type="checkbox" id="cekPajak" checked>
+          <span>Hitung tambahan pajak TER saat bonus cair bersama gaji bulanan</span>
+        </label>
+        <div id="boxPajak" class="row2">
+          <div class="field">
+            <label class="lbl" for="gajiBulan">Gaji bruto bulanan</label>
+            <div class="money"><input type="text" inputmode="numeric" id="gajiBulan" value="6.000.000"></div>
+          </div>
+          <div class="field">
+            <label class="lbl" for="ptkp">Status PTKP</label>
+            <select id="ptkp">
+              <option value="TK/0">TK/0 (TER A)</option><option value="TK/1">TK/1 (TER A)</option><option value="K/0">K/0 (TER A)</option>
+              <option value="TK/2">TK/2 (TER B)</option><option value="TK/3">TK/3 (TER B)</option><option value="K/1">K/1 (TER B)</option><option value="K/2">K/2 (TER B)</option>
+              <option value="K/3">K/3 (TER C)</option>
+            </select>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="sticky">
+      <section class="card result" aria-live="polite">
+        <div class="k">Total bonus kotor (bruto)</div>
+        <div class="total" id="vBonus">Rp0</div>
+        <div class="stats">
+          <div class="stat"><span class="k">Metode aktif</span><b id="vMetode">% dari Gaji</b></div>
+          <div class="stat"><span class="k">Estimasi bonus bersih</span><b id="vBersih">Rp0</b></div>
+        </div>
+        <div class="bd" id="rincian"></div>
+        <div class="actions">
+          <button type="button" class="btn btn-line" id="btnPrint">Cetak</button>
+          <button type="button" class="btn btn-primary" id="btnCopy">Salin hasil</button>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <article class="prose">
+    <h2 id="cara-hitung">Empat metode populer perhitungan bonus HR</h2>
+    <div class="formula">1. Persentase Gaji: (% Bonus ÷ 100) × Gaji Dasar<br>2. Berbasis KPI: Target Bonus × (Skor KPI ÷ 100)<br>3. Profit Sharing: (Laba Bersih × % Pool) ÷ Jumlah Penerima × Bobot<br>4. Prorata Tahunan: (Bulan Aktif ÷ 12) × Bonus Penuh</div>
+
+    <h2 id="faq">Pertanyaan umum</h2>
+    <details><summary>Kapan perusahaan biasanya memakai metode KPI dibanding profit sharing?</summary><p>Metode KPI cocok untuk menilai kinerja individu atau departemen, sementara profit sharing umum dipakai agar seluruh karyawan merasakan langsung dampak keuntungan perusahaan.</p></details>
+    <details><summary>Kenapa potongan pajak di bulan cair bonus terasa lebih besar?</summary><p>Karena bonus digabungkan dengan gaji bulan tersebut sehingga lapisan tarif efektif rata-rata (TER) ikut naik sementara. Di bulan Desember pajak setahun akan dihitung ulang dengan tarif Pasal 17.</p></details>
+
+    <div class="related-wrap">
+      <a class="related" href="../kalkulator-thr/"><span><b>Kalkulator THR</b><small>Hitung THR penuh & prorata Permenaker 6/2016 →</small></span></a>
+      <a class="related" href="../payslip-generator/"><span><b>Pembuat Slip Gaji</b><small>Masukkan bonus ke slip gaji siap PDF →</small></span></a>
+      <a class="related" href="../kalkulator-pph21/"><span><b>Kalkulator PPh 21</b><small>Simulasi detail tarif TER & Desember →</small></span></a>
+    </div>
+  </article>
+</main>
+
+<footer><div class="wrap">© <span id="yr"></span> Kalkulator HR · Semua perhitungan dijalankan lokal di browser tanpa menyimpan data karyawan.</div></footer>
+<div class="toast" id="toast">Hasil disalin</div>
+
+<script>
+const TER={
+  A:[[5400000,0],[5650000,.0025],[5950000,.005],[6300000,.0075],[6750000,.01],[7500000,.0125],[8550000,.015],[9650000,.0175],[10050000,.02],[10350000,.0225],[10700000,.025],[11050000,.03],[11600000,.035],[12500000,.04],[13750000,.05],[15100000,.06],[16950000,.07],[19750000,.08],[24150000,.09],[26450000,.10],[28000000,.11],[30050000,.12],[32400000,.13],[35400000,.14],[39100000,.15],[43850000,.16],[47800000,.17],[51400000,.18],[56300000,.19],[62200000,.20],[68600000,.21],[77500000,.22],[89000000,.23],[103000000,.24],[125000000,.25],[157000000,.26],[206000000,.27],[337000000,.28],[454000000,.29],[550000000,.30],[695000000,.31],[910000000,.32],[1400000000,.33],[Infinity,.34]],
+  B:[[6200000,0],[6500000,.0025],[6850000,.005],[7300000,.0075],[9200000,.01],[10750000,.015],[11250000,.02],[11600000,.025],[12600000,.03],[13600000,.04],[14950000,.05],[16400000,.06],[18450000,.07],[21850000,.08],[26000000,.09],[27700000,.10],[29350000,.11],[31450000,.12],[33950000,.13],[37100000,.14],[41100000,.15],[45800000,.16],[49500000,.17],[53800000,.18],[58500000,.19],[64000000,.20],[71000000,.21],[80000000,.22],[93000000,.23],[109000000,.24],[129000000,.25],[163000000,.26],[211000000,.27],[374000000,.28],[459000000,.29],[555000000,.30],[704000000,.31],[957000000,.32],[1405000000,.33],[Infinity,.34]],
+  C:[[6600000,0],[6950000,.0025],[7350000,.005],[7800000,.0075],[8850000,.01],[9800000,.0125],[10950000,.015],[11200000,.0175],[12050000,.02],[12950000,.03],[14150000,.04],[15550000,.05],[17050000,.06],[19500000,.07],[22700000,.08],[26600000,.09],[28100000,.10],[30100000,.11],[32600000,.12],[35400000,.13],[38900000,.14],[43000000,.15],[47400000,.16],[51200000,.17],[55800000,.18],[60400000,.19],[66700000,.20],[74500000,.21],[83200000,.22],[95600000,.23],[110000000,.24],[134000000,.25],[169000000,.26],[221000000,.27],[390000000,.28],[463000000,.29],[561000000,.30],[709000000,.31],[965000000,.32],[1419000000,.33],[Infinity,.34]]
+};
+const KAT={'TK/0':'A','TK/1':'A','K/0':'A','TK/2':'B','TK/3':'B','K/1':'B','K/2':'B','K/3':'C'};
+const tarifTER=(k,b)=>{for(const[a,t]of TER[k])if(b<=a)return t;return .34;};
+const $=s=>document.querySelector(s);
+const rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
+const pct=x=>(x*100).toLocaleString('id-ID',{maximumFractionDigits:2})+'%';
+const parseRp=s=>Number(String(s).replace(/\D/g,''))||0;
+
+let mode='persen';
+const PANELS={persen:'#panelPersen',kpi:'#panelKpi',profit:'#panelProfit',prorata:'#panelProrata'};
+const LABELS={persen:'% dari Gaji',kpi:'Skor KPI',profit:'Profit Sharing',prorata:'Prorata Masa Kerja'};
+
+$('#tabs').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  mode=b.dataset.m;
+  $('#tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  Object.keys(PANELS).forEach(k=>$(PANELS[k]).hidden=k!==mode);
+  calc();
+});
+
+document.querySelectorAll('.money input').forEach(inp=>{
+  inp.addEventListener('input',()=>{const v=parseRp(inp.value);inp.value=v?v.toLocaleString('id-ID'):'';calc();});
+});
+document.querySelectorAll('input[type=number],select').forEach(el=>el.addEventListener('input',calc));
+$('#cekPajak').addEventListener('change',()=>{$('#boxPajak').hidden=!$('#cekPajak').checked;calc();});
+
+let lastSummary='';
+function calc(){
+  let bonus=0, rumus='', detail='';
+  if(mode==='persen'){
+    const g=parseRp($('#gajiPersen').value), p=Math.max(0,parseFloat($('#nilaiPersen').value)||0);
+    bonus=g*(p/100);
+    rumus=`${p}% × ${rp(g)}`;
+    detail=`Dasar gaji ${rp(g)}`;
+  }else if(mode==='kpi'){
+    const t=parseRp($('#targetKpi').value), s=Math.max(0,parseFloat($('#skorKpi').value)||0), m=Math.max(0,parseFloat($('#minKpi').value)||0);
+    bonus=s<m?0:t*(s/100);
+    rumus=s<m?`Skor ${s}% < batas minimum ${m}%`:`${rp(t)} × ${s}%`;
+    detail=s<m?'Tidak memenuhi ambang batas':'Sesuai pencapaian KPI';
+  }else if(mode==='profit'){
+    const l=parseRp($('#labaBersih').value), al=Math.max(0,parseFloat($('#persenPool').value)||0);
+    const org=Math.max(1,parseInt($('#jmlOrang').value,10)||1), bobot=Math.max(0,parseFloat($('#bobotInd').value)||0);
+    const pool=l*(al/100);
+    bonus=(pool/org)*bobot;
+    rumus=`(${rp(pool)} ÷ ${org} org) × ${bobot}`;
+    detail=`Pool bonus ${al}% dari laba`;
+  }else{
+    const bp=parseRp($('#bonusPenuh').value), bl=Math.min(12,Math.max(0,parseInt($('#bulanAktif').value,10)||0));
+    bonus=bp*(bl/12);
+    rumus=`(${bl} ÷ 12) × ${rp(bp)}`;
+    detail=`Masa kerja ${bl} dari 12 bulan`;
+  }
+
+  let html=`<div class="ln"><span>Rumus</span><span>${rumus}</span></div>`;
+  let bersih=bonus;
+  const lines=['HASIL PERHITUNGAN BONUS KARYAWAN',`Metode: ${LABELS[mode]}`,`Rumus: ${rumus}`,`Bonus Bruto: ${rp(bonus)}`];
+
+  if($('#cekPajak').checked){
+    const gBln=parseRp($('#gajiBulan').value), ptkp=$('#ptkp').value, kat=KAT[ptkp];
+    const premi=Math.min(gBln,12e6)*0.04 + gBln*0.0024 + gBln*0.003;
+    const b1=gBln+premi, b2=b1+bonus;
+    const p1=Math.floor(b1*tarifTER(kat,b1)), t2=tarifTER(kat,b2), p2=Math.floor(b2*t2);
+    const naik=Math.max(0,p2-p1);
+    bersih=Math.max(0,bonus-naik);
+    html+=`<div class="ln"><span>Tarif TER bulan cair (${kat})</span><span>${pct(t2)}</span></div>`;
+    html+=`<div class="ln minus"><span>Tambahan PPh 21 karena bonus</span><span>−${rp(naik)}</span></div>`;
+    html+=`<div class="ln sum"><span>Estimasi bonus bersih</span><span>${rp(bersih)}</span></div>`;
+    lines.push(`Tambahan PPh 21 TER (${kat} ${pct(t2)}): ${rp(naik)}`);
+    lines.push(`Estimasi Bonus Bersih: ${rp(bersih)}`);
+  }
+
+  $('#vBonus').textContent=rp(bonus);
+  $('#vMetode').textContent=LABELS[mode];
+  $('#vBersih').textContent=rp(bersih);
+  $('#rincian').innerHTML=html;
+  lastSummary=lines.join('\n');
+}
+
+$('#btnCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(lastSummary);toast('Hasil disalin')}catch{toast('Gagal menyalin')}});
+$('#btnPrint').addEventListener('click',()=>window.print());
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800)}
+
+const savedTheme=localStorage.getItem('khr_theme');
+if(savedTheme==='dark'){document.documentElement.setAttribute('data-theme','dark');$('#themeToggle').textContent='Mode Terang';}
+$('#themeToggle').addEventListener('click',()=>{
+  const isDark=document.documentElement.getAttribute('data-theme')==='dark';
+  if(isDark){document.documentElement.removeAttribute('data-theme');localStorage.setItem('khr_theme','light');$('#themeToggle').textContent='Mode Gelap';}
+  else{document.documentElement.setAttribute('data-theme','dark');localStorage.setItem('khr_theme','dark');$('#themeToggle').textContent='Mode Terang';}
+});
+
+$('#yr').textContent=new Date().getFullYear();
+calc();
+</script>
+</body>
+</html>

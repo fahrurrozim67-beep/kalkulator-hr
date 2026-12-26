@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shift Generator – Buat Jadwal Shift Kerja Otomatis & Ekspor Excel</title>
+<meta name="description" content="Generator jadwal shift kerja karyawan gratis (2 shift atau 3 shift) otomatis dengan rotasi adil, cegah bentrok malam-pagi, dan ekspor ke Excel (.xlsx) langsung di browser.">
+<meta name="keywords" content="shift generator, jadwal shift kerja, buat jadwal shift otomatis, template jadwal shift excel, jadwal kerja karyawan">
+<link rel="canonical" href="https://fahrurrozim67-beep.github.io/kalkulator-hr/shift-generator/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fahrurrozim67-beep.github.io/kalkulator-hr/shift-generator/">
+<meta property="og:title" content="Shift Generator – Jadwal Shift Kerja Otomatis & Ekspor Excel">
+<meta property="og:description" content="Buat jadwal rotasi 2 atau 3 shift karyawan dengan adil dan unduh file Excel (.xlsx) dalam hitungan detik.">
+<meta name="theme-color" content="#2563EB">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="apple-touch-icon" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+<!-- ===== TEMPAT KODE GOOGLE ADSENSE (tempel di sini setelah disetujui) ===== -->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Shift Generator",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "id",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "IDR" },
+      "description": "Generator jadwal shift kerja karyawan 2 shift dan 3 shift otomatis dengan rotasi adil dan ekspor ke Excel."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Apakah rotasi menghindari shift malam langsung lanjut shift pagi besoknya?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Ya. Pola rotasi bawaan menempatkan jadwal maju (Pagi → Siang → Malam → OFF) sehingga karyawan mendapat waktu istirahat sebelum kembali masuk shift pagi." } },
+        { "@type": "Question", "name": "Apakah hasil jadwal bisa diedit di Excel?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Bisa. Klik Unduh Excel (.xlsx) untuk menyimpan tabel jadwal beserta ringkasan jumlah shift per karyawan." } }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;font-size:16px}
+a{color:var(--brand)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-mark{display:grid;place-items:center;flex:none}
+nav.top a{font-size:14px;text-decoration:none}
+.theme-btn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:7px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+@media(max-width:540px){nav.top a[href="#faq"]{display:none}}
+
+.hero{padding:32px 0 20px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:5px 12px}
+h1{margin:12px 0 10px}
+.lead{color:var(--muted);font-size:17px;max-width:66ch;margin:0}
+
+.layout{display:grid;grid-template-columns:1fr;gap:20px;padding-bottom:42px}
+@media(min-width:960px){.layout{grid-template-columns:340px minmax(0,1fr);align-items:start}}
+.card{padding:20px}
+.card + .card{margin-top:16px}
+.step{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:16.5px}
+.step span{width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:13px;flex:none}
+label.lbl{display:block;font-size:13px;font-weight:600;margin:0 0 5px}
+.hint{font-size:12px;color:var(--muted);margin-top:4px}
+.field{margin-bottom:14px}
+.field:last-child{margin-bottom:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input[type=date],input[type=number],select,textarea{width:100%;font:inherit;font-size:14.5px;border:1.5px solid var(--line-hi);padding:9px 12px;outline:none}
+textarea{min-height:132px;resize:vertical;line-height:1.5}
+.btn{font:inherit;font-weight:700;font-size:14px;padding:10px 15px;cursor:pointer;border:1.5px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table.sched{border-collapse:collapse;width:100%;font-size:13px;min-width:620px}
+.sched th,.sched td{padding:8px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:center;white-space:nowrap}
+.sched th:first-child,.sched td:first-child{text-align:left;position:sticky;left:0;background:var(--surface);z-index:2;font-weight:700;min-width:130px}
+.sched th{background:var(--bg);font-weight:700;color:var(--ink)}
+.sched th:first-child{background:var(--bg)}
+.sched tr:last-child td{border-bottom:0}
+.tag{display:inline-block;padding:3px 8px;border-radius:7px;font-weight:700;font-size:11.5px;min-width:44px}
+.tag-P{background:#DBEAFE;color:#1D4ED8}
+.tag-S{background:#FEF3C7;color:#B45309}
+.tag-M{background:#EDE9FE;color:#6D28D9}
+.tag-OFF{background:#F1F5F9;color:#64748B}
+html[data-theme="dark"] .tag-P{background:rgba(59,130,246,.22);color:#93C5FD}
+html[data-theme="dark"] .tag-S{background:rgba(245,158,11,.22);color:#FCD34D}
+html[data-theme="dark"] .tag-M{background:rgba(139,92,246,.25);color:#C4B5FD}
+html[data-theme="dark"] .tag-OFF{background:rgba(255,255,255,.08);color:#94A3B8}
+
+.sum-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.sum-card{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+.sum-card b{display:block;font-size:14px;margin-bottom:4px}
+.sum-card small{color:var(--muted);font-size:12px;display:block}
+
+article{padding:8px 0 48px}
+.prose{max-width:780px}
+article h2{font-size:clamp(22px,3.2vw,28px);letter-spacing:-.02em;margin:30px 0 10px}
+details{border:1px solid var(--line);padding:14px 16px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+details p{margin:10px 0 0;color:var(--muted)}
+.related-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:24px}
+.related{display:flex;gap:12px;align-items:center;border:1px solid var(--line);padding:14px 16px;text-decoration:none;color:var(--ink)}
+.related b{display:block}
+.related small{color:var(--muted)}
+footer{padding:26px 0 38px;color:var(--muted);font-size:13.5px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);padding:10px 16px;border-radius:10px;font-size:14px;font-weight:700;opacity:0;transition:.2s;pointer-events:none;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media print{header.top,.hero,.controls-col,.actions,article,footer,.theme-btn,nav,.toast{display:none!important}.layout{display:block}.table-scroll{overflow:visible}}
+</style>
+<link rel="stylesheet" href="../assets/theme.css">
+<script src="../assets/vendor/xlsx-js-style/xlsx.bundle.js"></script>
+<script data-goatcounter="https://kalkulator-hr.goatcounter.com/count" async src="../assets/count.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../" aria-label="Kalkulator HR, beranda"><span class="logo-mark">Rp</span>Kalkulator HR</a>
+    <nav class="top">
+      <a href="../">Semua Tools</a>
+      <a href="#faq">FAQ</a>
+      <button type="button" class="theme-btn" id="themeToggle">Mode Gelap</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="badge">✓ Rotasi Maju Anti-Bentrok · Ekspor Excel (.xlsx)</span>
+    <h1>Generator Jadwal Shift Kerja</h1>
+    <p class="lead">Susun jadwal shift karyawan (2 shift atau 3 shift) secara otomatis dengan pembagian hari libur merata, lalu unduh hasilnya ke file Excel.</p>
+  </section>
+
+  <div class="layout">
+    <div class="controls-col">
+      <section class="card">
+        <h2 class="step"><span>1</span>Daftar karyawan</h2>
+        <div class="field">
+          <label class="lbl" for="names">Satu nama per baris</label>
+          <textarea id="names">Andi Pratama
+Siti Rahma
+Budi Santoso
+Dewi Lestari
+Rudi Hartono
+Nina Kusuma</textarea>
+          <div class="hint">Disarankan minimal 4 orang untuk 2 shift, atau 6 orang untuk 3 shift agar libur merata.</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="step"><span>2</span>Aturan rotasi & tanggal</h2>
+        <div class="field">
+          <label class="lbl" for="pola">Pola shift</label>
+          <select id="pola">
+            <option value="3">3 Shift (Pagi, Siang, Malam + OFF)</option>
+            <option value="2">2 Shift (Pagi, Sore + OFF)</option>
+          </select>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label class="lbl" for="startDate">Tanggal mulai</label>
+            <input type="date" id="startDate">
+          </div>
+          <div class="field">
+            <label class="lbl" for="days">Durasi jadwal</label>
+            <select id="days">
+              <option value="7">7 hari (1 minggu)</option>
+              <option value="14" selected>14 hari (2 minggu)</option>
+              <option value="30">30 hari (1 bulan)</option>
+            </select>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label class="lbl" for="workDays">Hari kerja per siklus</label>
+            <input type="number" id="workDays" min="2" max="6" value="5">
+          </div>
+          <div class="field">
+            <label class="lbl" for="offDays">Hari libur per siklus</label>
+            <input type="number" id="offDays" min="1" max="3" value="2">
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary" id="btnGen" style="width:100%;margin-top:6px">Acak / Generate Ulang</button>
+      </section>
+    </div>
+
+    <div>
+      <section class="card">
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="btnExcel">Unduh Excel (.xlsx)</button>
+          <button type="button" class="btn btn-line" id="btnCsv">Salin CSV</button>
+          <button type="button" class="btn btn-line" id="btnPrint">Cetak</button>
+        </div>
+        <div class="table-scroll" id="tableWrap"></div>
+        <div class="sum-grid" id="summaryGrid"></div>
+      </section>
+    </div>
+  </div>
+
+  <article class="prose">
+    <h2 id="faq">Pertanyaan umum Shift Generator</h2>
+    <details><summary>Apa arti kode P, S, M, dan OFF di jadwal?</summary><p>P = Shift Pagi, S = Shift Siang/Sore, M = Shift Malam, dan OFF = Hari Libur mingguan. Urutan rotasi maju (P → S → M → OFF) mencegah karyawan langsung masuk pagi setelah shift malam.</p></details>
+    <details><summary>Bagaimana jika jumlah orang per shift ingin seimbang?</summary><p>Generator otomatis menggeser fase awal tiap karyawan sehingga distribusi jumlah personel yang bertugas setiap hari tetap merata di tiap shift.</p></details>
+
+    <div class="related-wrap">
+      <a class="related" href="../kalkulator-lembur/"><span><b>Kalkulator Lembur</b><small>Hitung upah lembur hari kerja & libur →</small></span></a>
+      <a class="related" href="../penggabung-excel/"><span><b>Penggabung Excel</b><small>Gabungkan rekap absensi banyak file →</small></span></a>
+      <a class="related" href="../payslip-generator/"><span><b>Pembuat Slip Gaji</b><small>Cetak slip gaji karyawan siap PDF →</small></span></a>
+    </div>
+  </article>
+</main>
+
+<footer><div class="wrap">© <span id="yr"></span> Kalkulator HR · Jadwal dibuat lokal di browser, data karyawan tidak diunggah ke mana pun.</div></footer>
+<div class="toast" id="toast">Berhasil</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const HARI=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+const LABEL={P:'Pagi',S:'Siang/Sore',M:'Malam',OFF:'OFF'};
+
+const d0=new Date();
+$('#startDate').value=d0.toISOString().slice(0,10);
+
+let currentMatrix={dates:[],rows:[]};
+let shiftOffset=0;
+
+function buildCycle(pola,workDays,offDays){
+  // Susun blok rotasi maju: Pagi -> Siang -> (Malam jika 3 shift) -> OFF
+  const cycle=[];
+  if(pola===3){
+    const p=Math.max(1,Math.ceil(workDays/3));
+    const s=Math.max(1,Math.floor((workDays-p)/2));
+    const m=Math.max(1,workDays-p-s);
+    for(let i=0;i<p;i++)cycle.push('P');
+    for(let i=0;i<s;i++)cycle.push('S');
+    for(let i=0;i<m;i++)cycle.push('M');
+  }else{
+    const p=Math.ceil(workDays/2), s=workDays-p;
+    for(let i=0;i<p;i++)cycle.push('P');
+    for(let i=0;i<s;i++)cycle.push('S');
+  }
+  for(let i=0;i<offDays;i++)cycle.push('OFF');
+  return cycle;
+}
+
+function generate(){
+  const names=$('#names').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  if(!names.length){$('#tableWrap').innerHTML='<p style="padding:16px;color:var(--muted)">Masukkan minimal satu nama karyawan.</p>';$('#summaryGrid').innerHTML='';return;}
+  const pola=parseInt($('#pola').value,10);
+  const days=parseInt($('#days').value,10);
+  const workDays=Math.min(6,Math.max(2,parseInt($('#workDays').value,10)||5));
+  const offDays=Math.min(3,Math.max(1,parseInt($('#offDays').value,10)||2));
+  const start=new Date(($('#startDate').value||new Date().toISOString().slice(0,10))+'T00:00:00');
+  const cycle=buildCycle(pola,workDays,offDays);
+  const L=cycle.length;
+
+  const dates=[];
+  for(let d=0;d<days;d++){
+    const dt=new Date(start);
+    dt.setDate(start.getDate()+d);
+    dates.push({
+      iso:dt.toISOString().slice(0,10),
+      label:`${HARI[dt.getDay()]} ${String(dt.getDate()).padStart(2,'0')}/${String(dt.getMonth()+1).padStart(2,'0')}`
+    });
+  }
+
+  const rows=names.map((name,idx)=>{
+    const phase=Math.round((idx/names.length)*L)+shiftOffset;
+    const shifts=dates.map((_,d)=>cycle[(d+phase)%L]);
+    const counts={P:0,S:0,M:0,OFF:0};
+    shifts.forEach(s=>counts[s]++);
+    return {name,shifts,counts};
+  });
+
+  currentMatrix={dates,rows};
+
+  let html='<table class="sched"><thead><tr><th>Karyawan</th>';
+  dates.forEach(dt=>html+=`<th>${esc(dt.label)}</th>`);
+  html+='</tr></thead><tbody>';
+  rows.forEach(r=>{
+    html+=`<tr><td>${esc(r.name)}</td>`;
+    r.shifts.forEach(s=>html+=`<td><span class="tag tag-${s}" title="${LABEL[s]}">${s}</span></td>`);
+    html+='</tr>';
+  });
+  html+='</tbody></table>';
+  $('#tableWrap').innerHTML=html;
+
+  $('#summaryGrid').innerHTML=rows.map(r=>{
+    const kerja=r.counts.P+r.counts.S+r.counts.M;
+    return `<div class="sum-card"><b>${esc(r.name)}</b><small>${kerja} hari kerja · ${r.counts.OFF} OFF</small><small>P: ${r.counts.P} · S: ${r.counts.S}${pola===3?' · M: '+r.counts.M:''}</small></div>`;
+  }).join('');
+}
+
+$('#btnGen').addEventListener('click',()=>{shiftOffset=(shiftOffset+1)%7;generate();toast('Rotasi jadwal diperbarui');});
+['#names','#pola','#startDate','#days','#workDays','#offDays'].forEach(sel=>$(sel).addEventListener('input',generate));
+
+$('#btnExcel').addEventListener('click',()=>{
+  if(!currentMatrix.rows.length||typeof XLSX==='undefined'){toast('Gagal mengekspor Excel');return;}
+  const header=['Karyawan',...currentMatrix.dates.map(d=>d.iso),'Total Kerja','Total OFF'];
+  const aoa=[header];
+  currentMatrix.rows.forEach(r=>{
+    const kerja=r.counts.P+r.counts.S+r.counts.M;
+    aoa.push([r.name,...r.shifts,kerja,r.counts.OFF]);
+  });
+  const ws=XLSX.utils.aoa_to_sheet(aoa);
+  const wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,ws,'Jadwal Shift');
+  XLSX.writeFile(wb,`jadwal-shift-${currentMatrix.dates[0].iso}.xlsx`);
+  toast('File Excel diunduh');
+});
+
+$('#btnCsv').addEventListener('click',async()=>{
+  if(!currentMatrix.rows.length)return;
+  const header=['Karyawan',...currentMatrix.dates.map(d=>d.iso)].join(',');
+  const lines=currentMatrix.rows.map(r=>[`"${r.name.replace(/"/g,'""')}"`,...r.shifts].join(','));
+  try{await navigator.clipboard.writeText([header,...lines].join('\n'));toast('CSV disalin');}
+  catch{toast('Gagal menyalin');}
+});
+
+$('#btnPrint').addEventListener('click',()=>window.print());
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800)}
+
+const savedTheme=localStorage.getItem('khr_theme');
+if(savedTheme==='dark'){document.documentElement.setAttribute('data-theme','dark');$('#themeToggle').textContent='Mode Terang';}
+$('#themeToggle').addEventListener('click',()=>{
+  const isDark=document.documentElement.getAttribute('data-theme')==='dark';
+  if(isDark){document.documentElement.removeAttribute('data-theme');localStorage.setItem('khr_theme','light');$('#themeToggle').textContent='Mode Gelap';}
+  else{document.documentElement.setAttribute('data-theme','dark');localStorage.setItem('khr_theme','dark');$('#themeToggle').textContent='Mode Terang';}
+});
+
+$('#yr').textContent=new Date().getFullYear();
+generate();
+</script>
+</body>
+</html>

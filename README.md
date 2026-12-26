@@ -1,6 +1,6 @@
 # Kalkulator HR
 
-Kumpulan tools hitung HR gratis untuk HR, admin, payroll, dan karyawan Indonesia. Semua perhitungan berjalan di browser tanpa server.
+Kumpulan tools hitung & administrasi HR gratis untuk HR, admin, payroll, dan karyawan Indonesia. Semua perhitungan berjalan di browser tanpa server.
 
 ## Tools
 
@@ -10,6 +10,10 @@ Kumpulan tools hitung HR gratis untuk HR, admin, payroll, dan karyawan Indonesia
 | Kalkulator BPJS (tarif & batas upah 2026) | [`kalkulator-bpjs/`](kalkulator-bpjs/) | ✅ Live |
 | Kalkulator PPh 21 (TER PP 58/2023) | [`kalkulator-pph21/`](kalkulator-pph21/) | ✅ Live |
 | Masa Kerja & Pesangon (PP 35/2021) | [`kalkulator-pesangon/`](kalkulator-pesangon/) | ✅ Live |
+| Kalkulator THR Keagamaan (Permenaker 6/2016) | [`kalkulator-thr/`](kalkulator-thr/) | 🆕 Baru |
+| Kalkulator Bonus Karyawan | [`kalkulator-bonus/`](kalkulator-bonus/) | 🆕 Baru |
+| Pembuat Slip Gaji (Payslip Generator PDF) | [`payslip-generator/`](payslip-generator/) | 🆕 Baru |
+| Generator Jadwal Shift Kerja (.xlsx) | [`shift-generator/`](shift-generator/) | 🆕 Baru |
 | Penggabung File Excel | [`penggabung-excel/`](penggabung-excel/) | ✅ Live |
 | Penghapus Data Duplikat | [`penghapus-duplikat/`](penghapus-duplikat/) | ✅ Live |
 
@@ -17,26 +21,24 @@ Kumpulan tools hitung HR gratis untuk HR, admin, payroll, dan karyawan Indonesia
 
 ```
 /
-├── index.html                  # Beranda, daftar semua tools
+├── index.html                  # Portal utama, filter & pencarian semua tools
 ├── sitemap.xml                 # Daftar halaman untuk Google
-├── kalkulator-lembur/
-│   └── index.html              # Kalkulator lembur
-├── kalkulator-bpjs/
-│   └── index.html              # Kalkulator BPJS
-├── kalkulator-pph21/
-│   └── index.html              # Kalkulator PPh 21
-├── kalkulator-pesangon/
-│   └── index.html              # Kalkulator masa kerja & pesangon
-├── penggabung-excel/
-│   └── index.html              # Gabung banyak file Excel/CSV
-├── penghapus-duplikat/
-│   └── index.html              # Hapus baris duplikat
-├── assets/theme.css            # Tema bersama halaman tool (gelap, kartu kaca)
+├── kalkulator-lembur/          # Kalkulator lembur
+├── kalkulator-bpjs/            # Kalkulator BPJS
+├── kalkulator-pph21/           # Kalkulator PPh 21
+├── kalkulator-pesangon/        # Kalkulator masa kerja & pesangon
+├── kalkulator-thr/             # Kalkulator THR penuh & prorata
+├── kalkulator-bonus/           # Kalkulator bonus (% gaji, KPI, profit, prorata)
+├── payslip-generator/          # Pembuat slip gaji siap PDF
+├── shift-generator/            # Generator jadwal shift & ekspor Excel
+├── penggabung-excel/           # Gabung banyak file Excel/CSV
+├── penghapus-duplikat/         # Hapus baris duplikat
+├── assets/theme.css            # Tema bersama (mode terang ala SaaS + mode gelap opsional)
 └── assets/vendor/xlsx-js-style/
     └── xlsx.bundle.js          # Library baca/tulis Excel (Apache 2.0)
 ```
 
-Setiap tool berada di foldernya sendiri dengan file `index.html`, sehingga URL-nya rapi (misalnya `/kalkulator-lembur/`).
+Setiap tool berada di foldernya sendiri dengan file `index.html`, sehingga URL-nya rapi (misalnya `/kalkulator-thr/`).
 
 ## Yang perlu diganti sebelum online
 
@@ -53,4 +55,7 @@ Cari kata `GANTI` di setiap file:
 
 ## Dasar hukum
 
-Kalkulator lembur mengacu pada PP No. 35 Tahun 2021 Pasal 26–33. UU Pelindungan Ketenagakerjaan disahkan DPR pada 6 Oktober 2026 dengan masa transisi satu tahun. Rumus perlu ditinjau ulang jika terbit aturan pelaksana baru.
+- Kalkulator lembur & pesangon mengacu pada PP No. 35 Tahun 2021.
+- Kalkulator PPh 21 mengacu pada tarif TER PP No. 58 Tahun 2023.
+- Kalkulator THR mengacu pada Permenaker No. 6 Tahun 2016.
+- UU Pelindungan Ketenagakerjaan disahkan DPR pada 6 Oktober 2026 dengan masa transisi satu tahun. Rumus perlu ditinjau ulang jika terbit aturan pelaksana baru.

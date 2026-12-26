@@ -1,64 +1,190 @@
-/* Tema bersama Kalkulator HR — dimuat setelah gaya bawaan tiap halaman.
-   Gaya: gelap modern, kartu kaca, aksen biru-pink-emas (emas = uang yang masuk rekening).
-   Selektor html:root sengaja lebih kuat dari :root di tiap halaman, jadi tema ini menang
-   baik di mode terang maupun gelap perangkat. */
+/* Tema bersama Kalkulator HR — gaya portal HR modern ala SaaS (cerah, bersih, kontras tinggi)
+   Mendukung mode gelap opsional melalui atribut html[data-theme="dark"]. */
 html:root{
-  color-scheme:dark;
-  --bg:#0B0D17; --surface:#141828; --ink:#EEF0FA; --muted:#9BA1BA; --line:rgba(255,255,255,.10);
-  --brand:#7C8CFF; --brand-ink:#0B0D17; --brand-soft:rgba(124,140,255,.14);
-  --accent:#FFC94A; --accent-soft:rgba(255,201,74,.10); --warn:#FF8A8A; --warn-soft:rgba(255,138,138,.12);
-  --pink:#FF6FAE; --mint:#5BE3C4; --gold:#FFC94A; --line-hi:rgba(255,255,255,.22);
-  --glass:rgba(255,255,255,.045); --glass-hi:rgba(255,255,255,.08);
-  --radius:20px; --shadow:none;
-  --display:"Unbounded","Plus Jakarta Sans",system-ui,sans-serif;
+  color-scheme:light;
+  --bg:#F8FAFC;
+  --surface:#FFFFFF;
+  --ink:#0F172A;
+  --muted:#475569;
+  --line:#E2E8F0;
+  --line-hi:#CBD5E1;
+  --brand:#2563EB;
+  --brand-ink:#FFFFFF;
+  --brand-soft:#EFF6FF;
+  --accent:#E11D48;
+  --accent-soft:#FFF1F2;
+  --warn:#DC2626;
+  --warn-soft:#FEF2F2;
+  --pink:#E11D48;
+  --mint:#059669;
+  --gold:#D97706;
+  --glass:#FFFFFF;
+  --glass-hi:#F1F5F9;
+  --radius:16px;
+  --shadow:0 1px 3px rgba(15,23,42,.05),0 10px 30px -12px rgba(15,23,42,.08);
+  --display:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",monospace;
 }
-body{background:var(--bg);color:var(--ink);position:relative;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+
+html[data-theme="dark"]:root{
+  color-scheme:dark;
+  --bg:#0B1120;
+  --surface:#111827;
+  --ink:#F1F5F9;
+  --muted:#94A3B8;
+  --line:rgba(255,255,255,.10);
+  --line-hi:rgba(255,255,255,.20);
+  --brand:#3B82F6;
+  --brand-ink:#FFFFFF;
+  --brand-soft:rgba(59,130,246,.15);
+  --accent:#FB7185;
+  --accent-soft:rgba(251,113,133,.14);
+  --warn:#F87171;
+  --warn-soft:rgba(248,113,113,.14);
+  --pink:#FB7185;
+  --mint:#34D399;
+  --gold:#FBBF24;
+  --glass:rgba(255,255,255,.04);
+  --glass-hi:rgba(255,255,255,.08);
+  --shadow:none;
+}
+
+body{
+  background:var(--bg);
+  color:var(--ink);
+  position:relative;
+  overflow-x:hidden;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
   background:
-    radial-gradient(520px 420px at 85% 4%,rgba(124,140,255,.26),transparent 70%),
-    radial-gradient(460px 380px at 5% 40%,rgba(255,111,174,.13),transparent 70%),
-    radial-gradient(520px 420px at 75% 95%,rgba(255,201,74,.08),transparent 70%)}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+    radial-gradient(640px 420px at 90% 0%,rgba(37,99,235,.07),transparent 70%),
+    radial-gradient(520px 380px at 0% 25%,rgba(225,29,72,.05),transparent 70%);
+}
+
+html[data-theme="dark"] body::before{
+  background:
+    radial-gradient(640px 420px at 90% 0%,rgba(59,130,246,.18),transparent 70%),
+    radial-gradient(520px 380px at 0% 25%,rgba(251,113,133,.10),transparent 70%);
+}
+
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
 
 /* Kepala halaman */
-header.top{background:transparent;border-bottom:0}
-header.top .wrap{height:72px}
-.logo{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:-.01em}
-.logo-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--brand),var(--pink));color:#fff;font-size:12px;font-weight:700}
-nav.top a{color:var(--muted)}
-nav.top a:hover{color:var(--ink)}
-.hero{padding:28px 0 28px}
-.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(26px,4.6vw,44px);letter-spacing:-.035em;line-height:1.1;max-width:20ch;text-wrap:balance}
-.badge{border-radius:999px;font-weight:600;background:var(--glass);color:var(--ink);border:1px solid var(--line)}
+header.top{
+  background:rgba(255,255,255,.88);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  z-index:30;
+}
+html[data-theme="dark"] header.top{
+  background:rgba(11,17,32,.86);
+}
+header.top .wrap{height:68px}
+.logo{
+  font-family:var(--display);
+  font-weight:800;
+  font-size:17px;
+  letter-spacing:-.02em;
+  color:var(--ink);
+}
+.logo-mark{
+  width:34px;
+  height:34px;
+  border-radius:10px;
+  background:linear-gradient(135deg,#2563EB,#E11D48);
+  color:#fff;
+  font-size:13px;
+  font-weight:800;
+}
+nav.top{display:flex;align-items:center;gap:4px}
+nav.top a{color:var(--muted);font-weight:600;padding:6px 10px;border-radius:8px;transition:background .15s,color .15s}
+nav.top a:hover{color:var(--ink);background:var(--glass-hi)}
 
-/* Kartu kaca */
-.card{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.hero{padding:36px 0 24px}
+.hero h1{
+  font-family:var(--display);
+  font-weight:800;
+  font-size:clamp(28px,4.2vw,42px);
+  letter-spacing:-.03em;
+  line-height:1.15;
+  max-width:22ch;
+  text-wrap:balance;
+}
+.badge{
+  border-radius:999px;
+  font-weight:700;
+  background:var(--brand-soft);
+  color:var(--brand);
+  border:1px solid rgba(37,99,235,.18);
+}
+
+/* Kartu & Form */
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
 .step{font-weight:700}
 .step span{background:var(--brand);color:var(--brand-ink)}
 
-/* Isian */
-input[type=text],input[type=number],input[type=date],select,textarea{background:rgba(0,0,0,.28);border-color:var(--line-hi);color:var(--ink);border-radius:12px}
-input:focus,select:focus,textarea:focus{border-color:var(--gold);background:rgba(0,0,0,.36);box-shadow:0 0 0 3px rgba(255,201,74,.16)}
+input[type=text],input[type=number],input[type=date],select,textarea{
+  background:var(--bg);
+  border-color:var(--line-hi);
+  color:var(--ink);
+  border-radius:11px;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--brand);
+  background:var(--surface);
+  box-shadow:0 0 0 3px rgba(37,99,235,.14);
+}
 select option{background:var(--surface);color:var(--ink)}
-.seg{background:rgba(0,0,0,.28);border-color:var(--line)}
-.seg button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink);box-shadow:0 6px 18px -8px rgba(124,140,255,.8)}
-.ot{background:rgba(0,0,0,.18);border-color:var(--line)}
-.ot select,.ot input{background:rgba(0,0,0,.28)}
-.btn{border-radius:14px}
-.btn-primary{background:var(--gold);color:#1B1405}
-.btn-line{background:var(--glass);border-color:var(--line-hi);color:var(--ink)}
-.btn-ghost{border-color:var(--line-hi)}
-.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.seg{background:var(--bg);border-color:var(--line)}
+.seg button[aria-pressed=true]{
+  background:var(--brand);
+  color:var(--brand-ink);
+  box-shadow:0 4px 12px -4px rgba(37,99,235,.45);
+}
+.ot{background:var(--bg);border-color:var(--line)}
+.ot select,.ot input{background:var(--surface)}
 
-/* Panel hasil: kartu kaca dengan angka emas */
-.card.result{position:relative;color:var(--ink);border:1px solid var(--line-hi);border-radius:24px;
-  background:linear-gradient(160deg,rgba(124,140,255,.16),rgba(255,111,174,.06) 55%,rgba(255,255,255,.03));
-  box-shadow:0 40px 80px -40px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.12)}
-.card.result .k{color:var(--muted);opacity:1}
-.card.result .total{font-family:var(--mono);font-weight:700;letter-spacing:-.03em;color:var(--gold);overflow-wrap:anywhere}
-.card.result .stat{background:rgba(0,0,0,.22);border:1px solid var(--line)}
+.btn{border-radius:11px;transition:transform .12s,box-shadow .12s,background .12s,border-color .12s}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--brand);color:var(--brand-ink);box-shadow:0 6px 18px -6px rgba(37,99,235,.5)}
+.btn-primary:hover{filter:brightness(1.06)}
+.btn-line{background:var(--surface);border-color:var(--line-hi);color:var(--ink)}
+.btn-line:hover{border-color:var(--brand);color:var(--brand)}
+.btn-ghost{border-color:var(--line-hi)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+
+/* Panel hasil: kontras gelap elegan seperti kartu ringkasan dashboard HR */
+.card.result{
+  position:relative;
+  color:#F8FAFC;
+  border:1px solid #1E293B;
+  border-radius:20px;
+  background:linear-gradient(155deg,#0F172A 0%,#1E293B 100%);
+  box-shadow:0 24px 48px -20px rgba(15,23,42,.45);
+}
+.card.result .k{color:#94A3B8;opacity:1}
+.card.result .total{
+  font-family:var(--mono);
+  font-weight:700;
+  letter-spacing:-.03em;
+  color:#FBBF24;
+  overflow-wrap:anywhere;
+}
+.card.result .stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10)}
 .card.result .stat b,
 .card.result .ln span:last-child,
 .card.result .bd-row span:not(:first-child),
@@ -66,41 +192,51 @@ select option{background:var(--surface);color:var(--ink)}
 .card.result .bd-title span:last-child,
 .card.result .desc b,
 .card.result .basis{font-family:var(--mono)}
-.card.result .bd,.card.result .breakdown{border-top:1px dashed var(--line-hi)}
-.card.result .ln,.card.result .bd-row{border-bottom:1px solid var(--line)}
+.card.result .bd,.card.result .breakdown{border-top:1px dashed rgba(255,255,255,.18)}
+.card.result .ln,.card.result .bd-row{border-bottom:1px solid rgba(255,255,255,.10)}
 .card.result .ln.sum,.card.result .bd-row.sum{border-bottom:0}
-.card.result .ln.minus span:last-child{color:var(--warn)}
-.card.result .ter-tag{background:rgba(255,111,174,.16);color:var(--pink)}
-.card.result .desc{background:var(--accent-soft);border:1px solid rgba(255,201,74,.25)}
-.card.result .btn-line{background:transparent;border-color:var(--line-hi);color:var(--ink)}
-.card.result .btn-primary{background:var(--gold);color:#1B1405}
-.card.result .empty{color:var(--muted);opacity:1}
+.card.result .ln.minus span:last-child{color:#FDA4AF}
+.card.result .ter-tag{background:rgba(251,113,133,.18);color:#FDA4AF}
+.card.result .desc{background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.30);color:#F8FAFC}
+.card.result .btn-line{background:transparent;border-color:rgba(255,255,255,.25);color:#F8FAFC}
+.card.result .btn-line:hover{border-color:#F8FAFC;color:#FFFFFF}
+.card.result .btn-primary{background:#FBBF24;color:#0F172A;box-shadow:none}
+.card.result .empty{color:#94A3B8;opacity:1}
 
-/* Kotak hasil di tool Excel: kartu kaca biasa */
-.card.result:has(.preview),.card.result:has(#out){background:var(--glass);border-color:var(--line);border-radius:var(--radius)}
+/* Kotak hasil di tool Excel: tetap kartu cerah normal */
+.card.result:has(.preview),.card.result:has(#out){
+  background:var(--surface);
+  color:var(--ink);
+  border-color:var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+.card.result:has(.preview) .k,.card.result:has(#out) .k{color:var(--muted)}
+.card.result:has(.preview) .btn-primary,.card.result:has(#out) .btn-primary{background:var(--brand);color:#fff}
 
 /* Tabel pratinjau Excel */
-.preview th{background:#1E2440;color:var(--ink)}
-.preview th.key{background:var(--gold);color:#1B1405}
+.preview th{background:#0F172A;color:#F8FAFC}
+.preview th.key{background:#FBBF24;color:#0F172A}
 
-/* Artikel */
-article th{background:rgba(124,140,255,.18);color:var(--ink)}
-.table-wrap{background:var(--glass);border-color:var(--line)}
-td.x{color:var(--gold)}
-.formula{background:var(--glass);border-color:var(--line);border-left-color:var(--brand);font-family:var(--mono);font-weight:500}
+/* Artikel & Referensi */
+article th{background:var(--brand);color:#FFFFFF}
+.table-wrap{background:var(--surface);border-color:var(--line)}
+td.x{color:var(--brand)}
+.formula{background:var(--brand-soft);border-color:var(--line);border-left-color:var(--brand);font-family:var(--mono);font-weight:500}
 .note{background:var(--accent-soft);color:var(--ink);border-left:4px solid var(--accent)}
-details{background:var(--glass);border-color:var(--line);border-radius:16px}
-.related{background:var(--glass);border-color:var(--line);border-radius:16px}
-.related:hover{border-color:var(--line-hi);background:var(--glass-hi)}
-.donate{background:var(--accent-soft);border-color:rgba(255,201,74,.3)}
-.donate a{color:var(--gold)}
-.toast{background:var(--gold);color:#1B1405}
-footer{border-top:1px solid var(--line)}
+details{background:var(--surface);border-color:var(--line);border-radius:14px}
+.related{background:var(--surface);border-color:var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.related:hover{border-color:var(--brand);background:var(--brand-soft)}
+.donate{background:var(--accent-soft);border-color:rgba(225,29,72,.25)}
+.donate a{color:var(--accent)}
+.toast{background:#0F172A;color:#FFFFFF}
+footer{border-top:1px solid var(--line);background:var(--surface)}
 .drop{border-color:var(--line-hi)}
 
 @media print{
-  html:root{color-scheme:light;--ink:#000;--muted:#444;--line:#bbb;--bg:#fff}
+  html:root{color-scheme:light;--ink:#000;--muted:#444;--line:#bbb;--bg:#fff;--surface:#fff}
   body::before{content:none}
-  .card,.card.result{background:#fff!important;color:#000!important;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-  .card.result .total{color:#000}
+  .card,.card.result{background:#fff!important;color:#000!important;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-color:#ccc!important}
+  .card.result .total,.card.result .k{color:#000!important}
+  .card.result .stat{background:#f3f4f6!important;border-color:#d1d5db!important}
 }
