@@ -318,6 +318,7 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:40px 0
 .latihan-grid{display:grid;grid-template-columns:1fr;gap:14px}
 @media(min-width:860px){.latihan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .latihan-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.latihan-card[hidden],.empty-msg[hidden]{display:none}
 .latihan-card.featured{border-color:rgba(37,99,235,.38)}
 @media(min-width:860px){.latihan-card.featured{grid-column:1 / -1}}
 .latihan-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
