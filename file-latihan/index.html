@@ -57,6 +57,7 @@ h1{margin:12px 0 10px}
 .lesson-list{display:grid;grid-template-columns:1fr;gap:16px;padding-bottom:36px}
 @media(min-width:860px){.lesson-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .lesson-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.lesson-card[hidden],.empty-msg[hidden]{display:none}
 .lesson-card.featured{border-color:rgba(37,99,235,.35)}
 @media(min-width:860px){.lesson-card.featured{grid-column:1 / -1}}
 .lesson-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
