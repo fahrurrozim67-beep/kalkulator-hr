@@ -291,6 +291,56 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:40px 0
 .foot-grid a{color:var(--muted);text-decoration:none;font-weight:500}
 .foot-grid a:hover{color:var(--brand)}
 .foot-bottom{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12.5px}
+
+/* Banner & Bagian File Latihan Excel (Shorts Fahrur Rose) */
+.shorts-bar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px 16px;
+  margin:-28px 0 40px;
+  padding:14px 18px;
+  border-radius:16px;
+  background:linear-gradient(135deg,var(--brand-soft),var(--accent-soft));
+  border:1px solid rgba(37,99,235,.22);
+  text-decoration:none;
+  color:var(--ink);
+  box-shadow:var(--shadow);
+  transition:transform .14s,border-color .14s;
+}
+.shorts-bar:hover{transform:translateY(-2px);border-color:var(--brand)}
+.shorts-bar .sb-left{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:14px;line-height:1.45}
+.shorts-bar .sb-pill{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:4px 10px;border-radius:999px;background:var(--accent);color:#fff}
+.shorts-bar .go{font-size:13.5px;font-weight:800;color:var(--brand);white-space:nowrap}
+
+.latihan-sec{padding:52px 0 8px}
+.latihan-grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:860px){.latihan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.latihan-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.latihan-card.featured{border-color:rgba(37,99,235,.38)}
+@media(min-width:860px){.latihan-card.featured{grid-column:1 / -1}}
+.latihan-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.kw-badge{font-family:var(--mono);font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--brand-soft);color:var(--brand);border:1px solid rgba(37,99,235,.22)}
+.ep-badge{font-family:var(--mono);font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.latihan-card h3{margin:0;font-size:17.5px;font-weight:800;letter-spacing:-.015em;line-height:1.3}
+.latihan-card p.ld{margin:4px 0 0;font-size:13.5px;color:var(--muted);line-height:1.5}
+.formula-box{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:11px;padding:10px 12px;display:grid;gap:6px}
+.formula-head{display:flex;justify-content:space-between;gap:8px;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.formula-code{font-family:var(--mono);font-size:12.5px;line-height:1.48;color:var(--ink);word-break:break-word;margin:0}
+.latihan-note{font-size:12.5px;color:var(--muted);background:var(--brand-soft);border-radius:9px;padding:8px 11px;line-height:1.45}
+.latihan-note strong{color:var(--ink)}
+.latihan-actions{display:flex;flex-wrap:wrap;gap:8px}
+.latihan-actions .btn{padding:10px 14px;font-size:13.5px;border-radius:11px}
+.latihan-actions .btn-primary{flex:1;min-width:160px;justify-content:center;box-shadow:none}
+.latihan-actions .btn-line{justify-content:center}
+@media(max-width:480px){.latihan-actions .btn{width:100%}}
+.sep-toggle{display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.sep-toggle button{font:inherit;font-size:12.5px;font-weight:700;border:0;background:transparent;color:var(--muted);padding:6px 11px;border-radius:999px;cursor:pointer}
+.sep-toggle button[aria-pressed=true]{background:var(--brand);color:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);padding:10px 16px;border-radius:10px;font-size:14px;font-weight:700;opacity:0;transition:.2s;pointer-events:none;z-index:60;background:#0F172A;color:#fff}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 <script data-goatcounter="https://kalkulator-hr.goatcounter.com/count" async src="assets/count.js"></script>
 </head>
@@ -301,6 +351,7 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:40px 0
     <a class="logo" href="./" aria-label="Kalkulator HR, beranda"><span class="logo-mark">Rp</span>Kalkulator HR</a>
     <nav class="top">
       <a href="#alat">Alat HR</a>
+      <a href="#latihan">File Latihan</a>
       <a href="#peran" class="hide-sm">Untuk Siapa</a>
       <a href="#faq" class="hide-sm">FAQ</a>
       <button type="button" class="theme-btn" id="themeToggle" aria-label="Ganti tema">Mode Gelap</button>
@@ -317,6 +368,7 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:40px 0
       <p class="lead">Dari cek gaji bersih, PPh 21 TER, THR, bonus, jadwal shift, sampai cetak slip gaji PDF dan gabung Excel. Semua berjalan instan di browser — gratis dan data karyawan tetap di perangkatmu.</p>
       <div class="cta">
         <a class="btn btn-primary" href="#alat">Jelajahi 10 Alat HR</a>
+        <a class="btn btn-line" href="#latihan">File Latihan Excel</a>
         <a class="btn btn-line" href="payslip-generator/">Buat Slip Gaji PDF</a>
       </div>
       <ul class="facts">
@@ -362,6 +414,14 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:40px 0
     <div class="trust-item"><b>0 Byte Upload</b><span>Seluruh proses lokal di browser</span></div>
     <div class="trust-item"><b>Siap PDF/XLSX</b><span>Cetak slip & unduh Excel langsung</span></div>
   </section>
+
+  <a class="shorts-bar" href="#latihan">
+    <div class="sb-left">
+      <span class="sb-pill">Shorts Fahrur Rose</span>
+      <span>Cari keyword dari komentar (<b>CEK NIK</b>, <b>ABSEN</b>, <b>LEMBUR24</b>) &amp; unduh file latihan <code>.xlsx</code> langsung.</span>
+    </div>
+    <span class="go">Unduh File Latihan →</span>
+  </a>
 
   <section id="alat">
     <div class="section-head">
@@ -522,6 +582,156 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:40px 0
     <div class="empty-msg" id="emptyMsg" hidden>Tidak ada alat yang cocok dengan pencarianmu. Coba kata kunci seperti "gaji", "THR", "shift", atau "Excel".</div>
   </section>
 
+  <section class="latihan-sec" id="latihan">
+    <div class="section-head">
+      <div>
+        <h2 class="section-h">File Latihan Excel (Shorts Fahrur Rose)</h2>
+        <p class="section-p">Penonton YouTube Shorts, TikTok &amp; Facebook: cari kata kunci dari video, salin rumus, dan unduh file <code>.xlsx</code> langsung di HP tanpa login.</p>
+      </div>
+      <a class="btn btn-line" href="file-latihan/" style="padding:10px 15px;font-size:13.5px">Buka halaman penuh →</a>
+    </div>
+
+    <div class="toolbar">
+      <div class="filter-tabs" id="kwTabs">
+        <button type="button" data-kw="all" aria-pressed="true">Semua (5)</button>
+        <button type="button" data-kw="CEK NIK" aria-pressed="false">CEK NIK</button>
+        <button type="button" data-kw="ABSEN" aria-pressed="false">ABSEN</button>
+        <button type="button" data-kw="LEMBUR24" aria-pressed="false">LEMBUR24</button>
+        <button type="button" data-kw="NIK LAHIR" aria-pressed="false">NIK LAHIR</button>
+        <button type="button" data-kw="POTONGAN" aria-pressed="false">POTONGAN</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;flex:1;justify-content:flex-end">
+        <div class="sep-toggle" id="sepToggle" role="group" aria-label="Pemisah rumus Excel">
+          <button type="button" data-sep=";" aria-pressed="true">ID (;)</button>
+          <button type="button" data-sep="," aria-pressed="false">EN (,)</button>
+        </div>
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="search" id="latihanSearch" placeholder="Cari keyword (mis. CEK NIK, ABSEN)..." aria-label="Cari file latihan Excel">
+        </div>
+      </div>
+    </div>
+
+    <div class="latihan-grid" id="latihanGrid">
+      <article class="latihan-card featured" data-kw="CEK NIK" data-search="cek nik ktp ganda salah digit 16 digit eps 13 sumproduct countif contoh_nik-ganda-salah-input">
+        <div>
+          <div class="latihan-top">
+            <div class="badges">
+              <span class="kw-badge">CEK NIK</span>
+              <span class="ep-badge">EPS #13</span>
+              <span class="pill-new">Terbaru</span>
+            </div>
+            <span class="ep-badge">.xlsx · 10 KB</span>
+          </div>
+          <h3 style="margin-top:8px">Cek NIK KTP Ganda &amp; Salah Digit (16 Digit)</h3>
+          <p class="ld">Deteksi NIK kurang/lebih dari 16 digit dan temukan NIK ganda secara akurat tanpa jebakan batas presisi 15 digit <code>COUNTIF</code>.</p>
+        </div>
+        <div class="formula-box">
+          <div class="formula-head"><span>Rumus Utama</span><span class="sep-label">Pemisah: ;</span></div>
+          <code class="formula-code" data-id='=IF(LEN(B2)=16;IF(SUMPRODUCT(($B$2:$B$6=B2)*1)=1;"AMAN";"GANDA");"SALAH DIGIT")' data-en='=IF(LEN(B2)=16,IF(SUMPRODUCT(($B$2:$B$6=B2)*1)=1,"AMAN","GANDA"),"SALAH DIGIT")'>=IF(LEN(B2)=16;IF(SUMPRODUCT(($B$2:$B$6=B2)*1)=1;"AMAN";"GANDA");"SALAH DIGIT")</code>
+        </div>
+        <div class="latihan-note"><strong>Catatan:</strong> Format kolom NIK sebagai Text (<code>@</code>); Excel EN ganti <code>;</code> jadi <code>,</code>.</div>
+        <div class="latihan-actions">
+          <button type="button" class="btn btn-line" data-copy-formula>Salin Rumus</button>
+          <a class="btn btn-primary" href="latihan/contoh_nik-ganda-salah-input.xlsx" download="contoh_nik-ganda-salah-input.xlsx">Unduh File (.xlsx)</a>
+        </div>
+      </article>
+
+      <article class="latihan-card" data-kw="ABSEN" data-search="hitung menit telat absen bebas error #### eps 14 time 1440 contoh_menit-telat-absen">
+        <div>
+          <div class="latihan-top">
+            <div class="badges">
+              <span class="kw-badge">ABSEN</span>
+              <span class="ep-badge">EPS #14</span>
+            </div>
+            <span class="ep-badge">.xlsx · 10 KB</span>
+          </div>
+          <h3 style="margin-top:8px">Hitung Menit Telat Absen Bebas Error ####</h3>
+          <p class="ld">Hitung menit terlambat tanpa error waktu negatif <code>####</code> saat karyawan datang lebih awal.</p>
+        </div>
+        <div class="formula-box">
+          <div class="formula-head"><span>Rumus Utama</span><span class="sep-label">Pemisah: ;</span></div>
+          <code class="formula-code" data-id='=MAX(0;ROUND((B2-TIME(8;0;0))*1440;0))' data-en='=MAX(0,ROUND((B2-TIME(8,0,0))*1440,0))'>=MAX(0;ROUND((B2-TIME(8;0;0))*1440;0))</code>
+        </div>
+        <div class="latihan-note"><strong>Catatan:</strong> Format hasil General/Number; <code>1440</code> = menit per hari.</div>
+        <div class="latihan-actions">
+          <button type="button" class="btn btn-line" data-copy-formula>Salin Rumus</button>
+          <a class="btn btn-primary" href="latihan/contoh_menit-telat-absen.xlsx" download="contoh_menit-telat-absen.xlsx">Unduh File (.xlsx)</a>
+        </div>
+      </article>
+
+      <article class="latihan-card" data-kw="LEMBUR24" data-search="hitung uang lembur dari jam kali 24 jam desimal contoh_jam-lembur-kali-24">
+        <div>
+          <div class="latihan-top">
+            <div class="badges">
+              <span class="kw-badge">LEMBUR24</span>
+              <span class="ep-badge">Shorts Excel</span>
+            </div>
+            <span class="ep-badge">.xlsx · 9 KB</span>
+          </div>
+          <h3 style="margin-top:8px">Hitung Uang Lembur dari Jam (Kali 24)</h3>
+          <p class="ld">Konversi format durasi jam Excel ke angka desimal agar perkalian tarif upah lembur per jam tepat.</p>
+        </div>
+        <div class="formula-box">
+          <div class="formula-head"><span>Rumus Utama</span><span class="sep-label">Pemisah: ;</span></div>
+          <code class="formula-code" data-id='=ROUND(B2*24*25000;0)' data-en='=ROUND(B2*24*25000,0)'>=ROUND(B2*24*25000;0)</code>
+        </div>
+        <div class="latihan-note"><strong>Catatan:</strong> Waktu di Excel = pecahan hari, jadi wajib dikali <code>24</code> sebelum dikali tarif per jam.</div>
+        <div class="latihan-actions">
+          <button type="button" class="btn btn-line" data-copy-formula>Salin Rumus</button>
+          <a class="btn btn-primary" href="latihan/contoh_jam-lembur-kali-24.xlsx" download="contoh_jam-lembur-kali-24.xlsx">Unduh File (.xlsx)</a>
+        </div>
+      </article>
+
+      <article class="latihan-card" data-kw="NIK LAHIR" data-search="ekstrak tanggal lahir jenis kelamin umur dari nik ktp eps 12 mid date mod contoh_ekstrak-tgl-lahir-nik">
+        <div>
+          <div class="latihan-top">
+            <div class="badges">
+              <span class="kw-badge">NIK LAHIR</span>
+              <span class="ep-badge">EPS #12</span>
+            </div>
+            <span class="ep-badge">.xlsx · 10 KB</span>
+          </div>
+          <h3 style="margin-top:8px">Ekstrak Tanggal Lahir dari NIK KTP</h3>
+          <p class="ld">Baca tanggal lahir, jenis kelamin, dan umur otomatis dari 16 digit NIK KTP pria maupun wanita.</p>
+        </div>
+        <div class="formula-box">
+          <div class="formula-head"><span>Rumus Utama</span><span class="sep-label">Pemisah: ;</span></div>
+          <code class="formula-code" data-id='=DATE(IF(MID(B2;11;2)*1<=30;2000;1900)+MID(B2;11;2);MID(B2;9;2);MOD(MID(B2;7;2);40))' data-en='=DATE(IF(MID(B2,11,2)*1<=30,2000,1900)+MID(B2,11,2),MID(B2,9,2),MOD(MID(B2,7,2),40))'>=DATE(IF(MID(B2;11;2)*1<=30;2000;1900)+MID(B2;11;2);MID(B2;9;2);MOD(MID(B2;7;2);40))</code>
+        </div>
+        <div class="latihan-note"><strong>Catatan:</strong> Digit 7–8 NIK wanita ditambah <code>40</code>, dinormalkan otomatis dengan <code>MOD(...;40)</code>.</div>
+        <div class="latihan-actions">
+          <button type="button" class="btn btn-line" data-copy-formula>Salin Rumus</button>
+          <a class="btn btn-primary" href="latihan/contoh_ekstrak-tgl-lahir-nik.xlsx" download="contoh_ekstrak-tgl-lahir-nik.xlsx">Unduh File (.xlsx)</a>
+        </div>
+      </article>
+
+      <article class="latihan-card" data-kw="POTONGAN" data-search="hitung potongan telat alpha otomatis gaji bersih eps 11 contoh_potongan-telat-alpha">
+        <div>
+          <div class="latihan-top">
+            <div class="badges">
+              <span class="kw-badge">POTONGAN</span>
+              <span class="ep-badge">EPS #11</span>
+            </div>
+            <span class="ep-badge">.xlsx · 10 KB</span>
+          </div>
+          <h3 style="margin-top:8px">Hitung Potongan Telat &amp; Alpha Otomatis</h3>
+          <p class="ld">Hitung denda terlambat dan potongan alpha berbasis hari kerja ke gaji bersih otomatis.</p>
+        </div>
+        <div class="formula-box">
+          <div class="formula-head"><span>Rumus Utama</span><span class="sep-label">Pemisah: ;</span></div>
+          <code class="formula-code" data-id='=ROUND(D2*$J$2+E2*(C2/$J$3);0)' data-en='=ROUND(D2*$J$2+E2*(C2/$J$3),0)'>=ROUND(D2*$J$2+E2*(C2/$J$3);0)</code>
+        </div>
+        <div class="latihan-note"><strong>Catatan:</strong> <code>$J$2</code> = denda telat/kali, <code>$J$3</code> = pembagi hari kerja (22 hari), <code>D2</code> = telat, <code>E2</code> = alpha.</div>
+        <div class="latihan-actions">
+          <button type="button" class="btn btn-line" data-copy-formula>Salin Rumus</button>
+          <a class="btn btn-primary" href="latihan/contoh_potongan-telat-alpha.xlsx" download="contoh_potongan-telat-alpha.xlsx">Unduh File (.xlsx)</a>
+        </div>
+      </article>
+    </div>
+    <div class="empty-msg" id="latihanEmpty" hidden>Tidak ada file latihan yang cocok. Coba kata kunci seperti <code>CEK NIK</code>, <code>ABSEN</code>, atau <code>LEMBUR24</code>.</div>
+  </section>
+
   <section class="roles-sec" id="peran">
     <h2 class="section-h">Dirancang untuk setiap peran</h2>
     <p class="section-p">Dari tim HR perusahaan hingga karyawan yang ingin memeriksa slip gajinya sendiri.</p>
@@ -606,6 +816,7 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:40px 0
         <h4>Slip & Data Excel</h4>
         <ul>
           <li><a href="payslip-generator/">Pembuat Slip Gaji PDF</a></li>
+          <li><a href="file-latihan/">File Latihan Excel</a></li>
           <li><a href="penggabung-excel/">Penggabung File Excel</a></li>
           <li><a href="penghapus-duplikat/">Penghapus Data Duplikat</a></li>
         </ul>
@@ -617,6 +828,8 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:40px 0
     </div>
   </div>
 </footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const TER={
@@ -689,6 +902,62 @@ $('#themeToggle').addEventListener('click',()=>{
   if(isDark){document.documentElement.removeAttribute('data-theme');localStorage.setItem('khr_theme','light');$('#themeToggle').textContent='Mode Gelap';}
   else{document.documentElement.setAttribute('data-theme','dark');localStorage.setItem('khr_theme','dark');$('#themeToggle').textContent='Mode Terang';}
 });
+
+
+// Filter, pemisah rumus, dan salin rumus untuk File Latihan Excel
+let activeKw='all';
+let activeSep=';';
+function applySep(){
+  document.querySelectorAll('#latihanGrid .formula-code').forEach(el=>{
+    el.textContent=activeSep===';'?el.dataset.id:el.dataset.en;
+  });
+  document.querySelectorAll('#latihanGrid .sep-label').forEach(el=>{
+    el.textContent='Pemisah: '+activeSep;
+  });
+}
+function filterLatihan(){
+  const q=($('#latihanSearch').value||'').trim().toLowerCase();
+  let shown=0;
+  document.querySelectorAll('#latihanGrid article').forEach(card=>{
+    const matchKw=activeKw==='all'||card.dataset.kw===activeKw;
+    const hay=(card.textContent+' '+(card.dataset.search||'')).toLowerCase();
+    const matchQ=!q||hay.includes(q);
+    const ok=matchKw&&matchQ;
+    card.hidden=!ok;
+    if(ok)shown++;
+  });
+  $('#latihanEmpty').hidden=shown>0;
+}
+$('#kwTabs').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  activeKw=b.dataset.kw;
+  $('#kwTabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  filterLatihan();
+});
+$('#latihanSearch').addEventListener('input',filterLatihan);
+$('#sepToggle').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  activeSep=b.dataset.sep;
+  $('#sepToggle').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  applySep();
+});
+document.addEventListener('click',async e=>{
+  const btn=e.target.closest('[data-copy-formula]');
+  if(!btn)return;
+  const code=btn.closest('article').querySelector('.formula-code').textContent;
+  try{
+    await navigator.clipboard.writeText(code);
+    const old=btn.textContent;
+    btn.textContent='Tersalin ✓';
+    const t=$('#toast');t.textContent='Rumus Excel disalin';t.classList.add('show');
+    setTimeout(()=>{t.classList.remove('show');},1800);
+    setTimeout(()=>{btn.textContent=old;},1600);
+  }catch{
+    const t=$('#toast');t.textContent='Gagal menyalin, silakan salin manual';t.classList.add('show');
+    setTimeout(()=>{t.classList.remove('show');},1800);
+  }
+});
+applySep();
 
 $('#yr').textContent=new Date().getFullYear();
 render();
