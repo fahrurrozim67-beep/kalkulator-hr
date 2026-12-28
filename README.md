@@ -16,6 +16,7 @@ Kumpulan tools hitung & administrasi HR gratis untuk HR, admin, payroll, dan kar
 | Generator Jadwal Shift Kerja (.xlsx) | [`shift-generator/`](shift-generator/) | 🆕 Baru |
 | Penggabung File Excel | [`penggabung-excel/`](penggabung-excel/) | ✅ Live |
 | Penghapus Data Duplikat | [`penghapus-duplikat/`](penghapus-duplikat/) | ✅ Live |
+| File Latihan Excel (Shorts) | [`file-latihan/`](file-latihan/) | 🆕 Baru |
 
 ## Struktur
 
@@ -33,6 +34,8 @@ Kumpulan tools hitung & administrasi HR gratis untuk HR, admin, payroll, dan kar
 ├── shift-generator/            # Generator jadwal shift & ekspor Excel
 ├── penggabung-excel/           # Gabung banyak file Excel/CSV
 ├── penghapus-duplikat/         # Hapus baris duplikat
+├── file-latihan/               # Katalog file latihan Excel Shorts + rumus
+├── latihan/                    # File contoh .xlsx siap unduh
 ├── assets/theme.css            # Tema bersama (mode terang ala SaaS + mode gelap opsional)
 └── assets/vendor/xlsx-js-style/
     └── xlsx.bundle.js          # Library baca/tulis Excel (Apache 2.0)
