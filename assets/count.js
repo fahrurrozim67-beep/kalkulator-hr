@@ -35,7 +35,7 @@
 		if (typeof(data.t) === 'function') tcb = data.t
 		if (typeof(data.p) === 'function') pcb = data.p
 
-		if (is_empty(data.r)) data.r = document.referrer
+		if (is_empty(data.r)) data.r = get_source_referrer()
 		if (is_empty(data.t)) data.t = document.title
 		if (is_empty(data.p)) data.p = get_path()
 		if (vars.no_session) data.ns = (typeof(vars.no_session) === 'function' ? vars.no_session(false) : vars.no_session)
@@ -44,6 +44,19 @@
 		if (tcb) data.t = tcb(data.t)
 		if (pcb) data.p = pcb(data.p)
 		return data
+	}
+
+	// Read traffic source from URL query (?utm_source, ?ref, ?src, ?source) before falling back to document.referrer.
+	var get_source_referrer = function() {
+		var keys = ['utm_source', 'ref', 'src', 'source', 'utm_campaign']
+		for (var i = 0; i < keys.length; i++) {
+			var v = window.goatcounter.get_query(keys[i])
+			if (v) {
+				try { v = decodeURIComponent(v.replace(/\+/g, ' ')) } catch (e) {}
+				if (v) return v
+			}
+		}
+		return document.referrer
 	}
 
 	// Check if a value is "empty" for the purpose of get_data().
@@ -195,6 +208,22 @@
 			var f = send(elem)
 			elem.addEventListener('click', f, false)
 			elem.addEventListener('auxclick', f, false)  // Middle click.
+			elem.dataset.goatcounterBound = 'true'
+		})
+
+		Array.prototype.slice.call(document.querySelectorAll('a[href*=".xlsx"], a[download]')).forEach(function(elem) {
+			if (elem.dataset.goatcounterBound || elem.hasAttribute('data-goatcounter-click'))
+				return
+			elem.addEventListener('click', function() {
+				var href = elem.getAttribute('href') || ''
+				var file = href.split('/').pop().split('?')[0] || 'download'
+				goatcounter.count({
+					event:    true,
+					path:     'download/' + file,
+					title:    'Download ' + file,
+					referrer: get_source_referrer(),
+				})
+			}, false)
 			elem.dataset.goatcounterBound = 'true'
 		})
 	}
