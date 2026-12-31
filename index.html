@@ -419,7 +419,7 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:40px 0
   <a class="shorts-bar" href="#latihan">
     <div class="sb-left">
       <span class="sb-pill">Shorts Fahrur Rose</span>
-      <span>Cari keyword dari komentar (<b>CEK NIK</b>, <b>ABSEN</b>, <b>LEMBUR24</b>) &amp; unduh file latihan <code>.xlsx</code> langsung.</span>
+      <span>Cari keyword dari komentar (<b>AMAN</b>, <b>CEK NIK</b>, <b>ABSEN</b>) &amp; unduh file latihan <code>.xlsx</code> langsung.</span>
     </div>
     <span class="go">Unduh File Latihan →</span>
   </a>
@@ -594,7 +594,8 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:40px 0
 
     <div class="toolbar">
       <div class="filter-tabs" id="kwTabs">
-        <button type="button" data-kw="all" aria-pressed="true">Semua (5)</button>
+        <button type="button" data-kw="all" aria-pressed="true">Semua (6)</button>
+        <button type="button" data-kw="AMAN" aria-pressed="false">AMAN</button>
         <button type="button" data-kw="CEK NIK" aria-pressed="false">CEK NIK</button>
         <button type="button" data-kw="ABSEN" aria-pressed="false">ABSEN</button>
         <button type="button" data-kw="LEMBUR24" aria-pressed="false">LEMBUR24</button>
@@ -608,19 +609,42 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:40px 0
         </div>
         <div class="search-box">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-          <input type="search" id="latihanSearch" placeholder="Cari keyword (mis. CEK NIK, ABSEN)..." aria-label="Cari file latihan Excel">
+          <input type="search" id="latihanSearch" placeholder="Cari keyword (mis. AMAN, CEK NIK, ABSEN)..." aria-label="Cari file latihan Excel">
         </div>
       </div>
     </div>
 
     <div class="latihan-grid" id="latihanGrid">
-      <article class="latihan-card featured" data-kw="CEK NIK" data-search="cek nik ktp ganda salah digit 16 digit eps 13 sumproduct countif contoh_nik-ganda-salah-input">
+      <article class="latihan-card featured" data-kw="AMAN" data-search="total gaji ikut error #n/a aggregate sum abaikan error #value! #div/0! #ref! eps 17 aman contoh_sum-error-aggregate">
+        <div>
+          <div class="latihan-top">
+            <div class="badges">
+              <span class="kw-badge">AMAN</span>
+              <span class="ep-badge">EPS #17</span>
+              <span class="pill-new">Terbaru</span>
+            </div>
+            <span class="ep-badge">.xlsx · 10 KB</span>
+          </div>
+          <h3 style="margin-top:8px">Total Gaji Ikut Error #N/A?! Pakai Rumus AGGREGATE!</h3>
+          <p class="ld">Menjumlahkan kolom data tetap aman tanpa ikut error walau ada sel berisi <code>#N/A</code>, <code>#VALUE!</code>, <code>#DIV/0!</code>, atau <code>#REF!</code>.</p>
+        </div>
+        <div class="formula-box">
+          <div class="formula-head"><span>Rumus Utama</span><span class="sep-label">Pemisah: ;</span></div>
+          <code class="formula-code" data-id='=AGGREGATE(9;6;B2:B6)' data-en='=AGGREGATE(9,6,B2:B6)'>=AGGREGATE(9;6;B2:B6)</code>
+        </div>
+        <div class="latihan-note"><strong>Catatan:</strong> <code>9</code> = SUM (menjumlahkan); <code>6</code> = abaikan semua sel error. Excel bahasa Inggris ganti <code>;</code> jadi <code>,</code>.</div>
+        <div class="latihan-actions">
+          <button type="button" class="btn btn-line" data-copy-formula>Salin Rumus</button>
+          <a class="btn btn-primary" href="latihan/contoh_sum-error-aggregate.xlsx" download="contoh_sum-error-aggregate.xlsx">Unduh File (.xlsx)</a>
+        </div>
+      </article>
+
+      <article class="latihan-card" data-kw="CEK NIK" data-search="cek nik ktp ganda salah digit 16 digit eps 13 sumproduct countif contoh_nik-ganda-salah-input">
         <div>
           <div class="latihan-top">
             <div class="badges">
               <span class="kw-badge">CEK NIK</span>
               <span class="ep-badge">EPS #13</span>
-              <span class="pill-new">Terbaru</span>
             </div>
             <span class="ep-badge">.xlsx · 10 KB</span>
           </div>

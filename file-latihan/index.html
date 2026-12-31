@@ -129,7 +129,7 @@ footer{padding:26px 0 38px;color:var(--muted);font-size:13.5px}
       <div class="ctrl-row">
         <div class="search-box">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-          <input type="search" id="lessonSearch" placeholder="Cari kata kunci atau judul (mis. CEK NIK, ABSEN, LEMBUR24)..." aria-label="Cari file latihan Excel">
+          <input type="search" id="lessonSearch" placeholder="Cari kata kunci atau judul (mis. AMAN, CEK NIK, ABSEN)..." aria-label="Cari file latihan Excel">
         </div>
         <div class="sep-toggle" role="group" aria-label="Format pemisah rumus Excel">
           <button type="button" data-sep=";" aria-pressed="true">Excel ID (;)</button>
@@ -138,7 +138,8 @@ footer{padding:26px 0 38px;color:var(--muted);font-size:13.5px}
       </div>
 
       <div class="chips" id="kwChips">
-        <button type="button" data-kw="all" aria-pressed="true">Semua (5)</button>
+        <button type="button" data-kw="all" aria-pressed="true">Semua (6)</button>
+        <button type="button" data-kw="AMAN" aria-pressed="false">AMAN</button>
         <button type="button" data-kw="CEK NIK" aria-pressed="false">CEK NIK</button>
         <button type="button" data-kw="ABSEN" aria-pressed="false">ABSEN</button>
         <button type="button" data-kw="LEMBUR24" aria-pressed="false">LEMBUR24</button>
@@ -148,13 +149,36 @@ footer{padding:26px 0 38px;color:var(--muted);font-size:13.5px}
     </div>
 
     <div class="lesson-list" id="lessonGrid">
-      <article class="lesson-card featured" data-kw="CEK NIK" data-search="cek nik ktp ganda salah digit 16 digit eps 13 sumproduct countif contoh_nik-ganda-salah-input">
+      <article class="lesson-card featured" data-kw="AMAN" data-search="total gaji ikut error #n/a aggregate sum abaikan error #value! #div/0! #ref! eps 17 aman contoh_sum-error-aggregate">
+        <div>
+          <div class="lesson-top">
+            <div class="badges">
+              <span class="kw-badge">AMAN</span>
+              <span class="ep-badge">EPS #17</span>
+              <span class="new-badge">Terbaru</span>
+            </div>
+            <span class="file-meta">.xlsx · 10 KB</span>
+          </div>
+          <h2 class="lesson-title">Total Gaji Ikut Error #N/A?! Pakai Rumus AGGREGATE!</h2>
+          <p class="lesson-desc">Menjumlahkan kolom data tetap aman tanpa ikut error walau ada sel berisi <code>#N/A</code>, <code>#VALUE!</code>, <code>#DIV/0!</code>, atau <code>#REF!</code>.</p>
+        </div>
+        <div class="formula-box">
+          <div class="formula-head"><span>Rumus Utama</span><span class="sep-label">Pemisah: ;</span></div>
+          <code class="formula-code" data-id='=AGGREGATE(9;6;B2:B6)' data-en='=AGGREGATE(9,6,B2:B6)'>=AGGREGATE(9;6;B2:B6)</code>
+        </div>
+        <div class="lesson-note"><strong>Catatan:</strong> <code>9</code> = SUM (menjumlahkan); <code>6</code> = abaikan semua sel error. Excel bahasa Inggris ganti <code>;</code> jadi <code>,</code>.</div>
+        <div class="lesson-actions">
+          <button type="button" class="btn btn-copy" data-copy-btn>Salin Rumus</button>
+          <a class="btn btn-dl" href="../latihan/contoh_sum-error-aggregate.xlsx" download="contoh_sum-error-aggregate.xlsx">Unduh File (.xlsx)</a>
+        </div>
+      </article>
+
+      <article class="lesson-card" data-kw="CEK NIK" data-search="cek nik ktp ganda salah digit 16 digit eps 13 sumproduct countif contoh_nik-ganda-salah-input">
         <div>
           <div class="lesson-top">
             <div class="badges">
               <span class="kw-badge">CEK NIK</span>
               <span class="ep-badge">EPS #13</span>
-              <span class="new-badge">Terbaru</span>
             </div>
             <span class="file-meta">.xlsx · 10 KB</span>
           </div>
